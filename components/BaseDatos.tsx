@@ -57,7 +57,7 @@ export default function BaseDatos({ data, jovenes }: { data: Miembro[]; jovenes:
   return (
     <div className="space-y-6">
       {/* Stats */}
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-3 gap-2 sm:gap-4">
         <StatCard label="En base de datos" value={data.length} />
         <StatCard label="En discipulado" value={enDisc} />
         <StatCard label="Sirven en ministerio" value={sirvenMin} />
@@ -170,9 +170,9 @@ export default function BaseDatos({ data, jovenes }: { data: Miembro[]; jovenes:
 
 function StatCard({ label, value }: { label: string; value: number }) {
   return (
-    <div className="bg-white rounded-xl shadow p-5 text-center">
-      <p className="text-xs font-medium uppercase tracking-wide mb-1" style={{ color: "#B8841A" }}>{label}</p>
-      <p className="text-4xl font-bold" style={{ color: "#0F1C36" }}>{value}</p>
+    <div className="bg-white rounded-xl shadow p-3 sm:p-5 text-center">
+      <p className="text-[10px] sm:text-xs font-medium uppercase tracking-wide mb-1" style={{ color: "#B8841A" }}>{label}</p>
+      <p className="text-3xl sm:text-4xl font-bold" style={{ color: "#0F1C36" }}>{value}</p>
     </div>
   );
 }

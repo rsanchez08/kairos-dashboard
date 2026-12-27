@@ -116,14 +116,14 @@ export default function Asistencia({ data }: { data: AsistenciaRow[] }) {
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-3 gap-2 sm:gap-4">
         <StatCard label="Última sesión" value={ultima?.asistentes.length ?? 0} sub={ultima?.fecha ?? ""} />
         <StatCard label="Promedio" value={promedio} sub="asistentes por reunión" />
         <StatCard label="Máximo" value={maximo} sub="en una reunión" />
       </div>
 
       {/* Chart */}
-      <div className="bg-white rounded-xl shadow p-5">
+      <div className="bg-white rounded-xl shadow p-3 sm:p-5">
         <h2 className="font-semibold mb-1" style={{ color: "#0F1C36" }}>Asistencia por reunión</h2>
         <p className="text-xs mb-4" style={{ color: "#94a3b8" }}>Haz clic en una barra para ver los asistentes</p>
         <ResponsiveContainer width="100%" height={260}>
@@ -174,7 +174,7 @@ export default function Asistencia({ data }: { data: AsistenciaRow[] }) {
       )}
 
       {/* List */}
-      <div className="bg-white rounded-xl shadow p-5">
+      <div className="bg-white rounded-xl shadow p-3 sm:p-5">
         <h2 className="font-semibold mb-4" style={{ color: "#0F1C36" }}>Historial</h2>
         <div className="space-y-3">
           {[...filtered].reverse().map((r, i) => (
@@ -201,9 +201,9 @@ export default function Asistencia({ data }: { data: AsistenciaRow[] }) {
 
 function StatCard({ label, value, sub }: { label: string; value: number; sub: string }) {
   return (
-    <div className="bg-white rounded-xl shadow p-5 text-center">
-      <p className="text-xs font-medium uppercase tracking-wide mb-1" style={{ color: "#B8841A" }}>{label}</p>
-      <p className="text-4xl font-bold" style={{ color: "#0F1C36" }}>{value}</p>
+    <div className="bg-white rounded-xl shadow p-3 sm:p-5 text-center">
+      <p className="text-[10px] sm:text-xs font-medium uppercase tracking-wide mb-1" style={{ color: "#B8841A" }}>{label}</p>
+      <p className="text-3xl sm:text-4xl font-bold" style={{ color: "#0F1C36" }}>{value}</p>
       <p className="text-xs mt-1" style={{ color: "#94a3b8" }}>{sub}</p>
     </div>
   );

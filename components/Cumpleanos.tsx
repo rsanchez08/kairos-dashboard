@@ -127,7 +127,7 @@ export default function Cumpleanos({ data }: { data: Miembro[] }) {
         </div>
 
         {/* Calendar grid */}
-        <div className="grid grid-cols-7 gap-1">
+        <div className="grid grid-cols-7 gap-0.5 sm:gap-1">
           {Array.from({ length: primerDia }).map((_, i) => <div key={`e${i}`} />)}
           {Array.from({ length: diasEnMes }).map((_, i) => {
             const day = i + 1;

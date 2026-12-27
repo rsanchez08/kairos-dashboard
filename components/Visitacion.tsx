@@ -79,7 +79,7 @@ export default function Visitacion({ data }: { data: Visita[] }) {
                 <span className="font-semibold" style={{ color: "#0F1C36" }}>{v.alumno}</span>
                 <span className="text-sm ml-2" style={{ color: "#B8841A" }}>con {v.maestro}</span>
               </div>
-              <div className="flex gap-2 text-xs">
+              <div className="flex gap-2 text-xs flex-wrap">
                 <span className="px-2 py-1 rounded-full bg-slate-100" style={{ color: "#64748b" }}>{v.fecha}</span>
                 {v.periodo && (
                   <span className="px-2 py-1 rounded-full text-white" style={{ backgroundColor: "#B8841A" }}>{v.periodo}</span>
