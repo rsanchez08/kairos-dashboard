@@ -49,7 +49,7 @@ export default function Dashboard({ data }: { data: DashboardData }) {
             <Image src="/logo-kairos.png" alt="Kairós" width={52} height={52} className="rounded-lg" />
           <div>
             <h1 className="text-2xl font-bold tracking-wide">KAIROS</h1>
-            <p style={{ color: "#F5B83D" }} className="text-sm">Efesios 5:16 · Panel de Seguimiento</p>
+            <p style={{ color: "#F5B83D" }} className="text-sm">Panel de Seguimiento</p>
           </div>
         </div>
         {/* Tabs */}
