@@ -31,14 +31,14 @@ const STUDENTS: Student[] = [
   { id: "mia", name: "Mia Villalobos", g: "F" },
   { id: "sara", name: "Sara Chacón", g: "F" },
   { id: "lucia", name: "Lucía Montiel", g: "F" },
-  { id: "kerin", name: "Kerin Martínez", g: "F" },
+  { id: "kerin", name: "Kerin Martínez", g: "M" },
 ];
 
 const INITIAL: Record<string, string[]> = {
   kevin: ["randy", "jorge"],
-  rene: ["santiago"],
+  rene: ["santiago", "kerin"],
   cristina: ["hilarys", "hilarym", "julissa", "sefora", "nataly", "genesis", "sherly"],
-  karol: ["angela", "luciana", "valeria", "mia", "sara", "lucia", "kerin"],
+  karol: ["angela", "luciana", "valeria", "mia", "sara", "lucia"],
 };
 
 const KEY = "kairos-campamento-maestros-v1";
@@ -76,7 +76,8 @@ export default function Campamento() {
         const next = initialAssign();
         STUDENTS.forEach((x) => {
           const v = s[x.id];
-          if (v === "" || TEACHERS.some((t) => t.id === v)) next[x.id] = v;
+          const t = TEACHERS.find((tt) => tt.id === v);
+          if (v === "" || (t && t.g === x.g)) next[x.id] = v;
         });
         setAssign(next);
       }
