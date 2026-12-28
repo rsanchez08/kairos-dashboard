@@ -15,10 +15,31 @@ const TEACHERS: Teacher[] = [
 
 // pending: todavía sin inscribir en el sitio del campamento
 const STUDENTS: Student[] = [
-  // Se llenará con los jóvenes de Kairós que van al campamento.
+  { id: "randy", name: "Randy", g: "M" },
+  { id: "hilarys", name: "Hilary S", g: "F" },
+  { id: "hilarym", name: "Hilary M", g: "F" },
+  { id: "julissa", name: "Julissa F", g: "F" },
+  { id: "sefora", name: "Sefora G", g: "F" },
+  { id: "nataly", name: "Nataly A", g: "F" },
+  { id: "genesis", name: "Genesis S", g: "F" },
+  { id: "sherly", name: "Sherly Rivera", g: "F" },
+  { id: "angela", name: "Angela T", g: "F" },
+  { id: "santiago", name: "Santiago Alfaro", g: "M" },
+  { id: "luciana", name: "Luciana C", g: "F" },
+  { id: "jorge", name: "Jorge Jarquín", g: "M" },
+  { id: "valeria", name: "Valeria Valverde", g: "F" },
+  { id: "mia", name: "Mia Villalobos", g: "F" },
+  { id: "sara", name: "Sara Chacón", g: "F" },
+  { id: "lucia", name: "Lucía Montiel", g: "F" },
+  { id: "kerin", name: "Kerin Martínez", g: "F" },
 ];
 
-const INITIAL: Record<string, string[]> = {};
+const INITIAL: Record<string, string[]> = {
+  kevin: ["randy", "jorge"],
+  rene: ["santiago"],
+  cristina: ["hilarys", "hilarym", "julissa", "sefora", "nataly", "genesis", "sherly"],
+  karol: ["angela", "luciana", "valeria", "mia", "sara", "lucia", "kerin"],
+};
 
 const KEY = "kairos-campamento-maestros-v1";
 const KEY_PAID = "kairos-campamento-pagos-v1";
