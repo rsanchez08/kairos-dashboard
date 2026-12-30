@@ -23,7 +23,7 @@ export async function getClassData(id: string): Promise<ClassData | null> {
        from visits v join students s on s.id=v.student_id left join teachers t on t.id=v.teacher_id
        where v.class_id=$1 order by v.day desc, v.id desc`, [id]),
     q<ClassData["camp"][number]>(
-      `select * from camp_signups where class_id=$1 and active order by name`, [id]),
+      `select * from camp_signups where class_id=$1 order by name`, [id]),
     q<ClassData["events"][number]>(
       `select id, class_id, title, day, to_char(at_time,'HH24:MI') at_time, place, description from events
        where (class_id=$1 or class_id is null) and day >= current_date - 62 order by day, at_time`, [id]),
