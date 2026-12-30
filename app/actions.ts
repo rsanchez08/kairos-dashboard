@@ -218,19 +218,6 @@ export async function campRemove(classId: string, studentId: number) {
   refresh();
 }
 
-export async function addEvent(classId: string, f: FormData) {
-  const s = await auth.requireClass(classId);
-  const all = s.director && f.has("all");
-  await q("insert into events (class_id,title,day,at_time,place,description) values ($1,$2,$3,$4,$5,$6)",
-    [all ? null : classId, need(str(f, "title"), "el título"), need(str(f, "day"), "la fecha"), str(f, "at_time"), str(f, "place"), str(f, "description")]);
-  refresh();
-}
-export async function deleteEvent(classId: string, id: number) {
-  const s = await auth.requireClass(classId);
-  await q("delete from events where id=$1 and (class_id=$2 or (class_id is null and $3))", [id, classId, s.director]);
-  refresh();
-}
-
 export async function addGoal(classId: string, f: FormData) {
   await auth.requireClass(classId);
   const ind = [{ n: need(str(f, "indicator"), "qué se va a contar"), meta: num(f, "meta") ?? 0, u: str(f, "unit") ?? "", fecha: str(f, "due") ?? "", q: [null, null, null, null] }];

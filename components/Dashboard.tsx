@@ -16,7 +16,6 @@ import Cumpleanos from "./Cumpleanos";
 import CampamentoDB from "./CampamentoDB";
 import Calendario from "./Calendario";
 import type { Google } from "@/lib/calendar";
-import EventoForm from "./EventoForm";
 import Metas from "./Metas";
 import { logoutAction } from "@/app/actions";
 import { dmy, type ClassData } from "@/lib/types";
@@ -83,7 +82,7 @@ export default function Dashboard({ data, director, classes, google }: { data: C
         {tab === "distribucion" && <><Reparto data={data} /><Distribucion distribucion={distribucion} jovenes={jovenes} colores={Object.fromEntries(teachers.map((t) => [t.name, t.color]))} /></>}
         {tab === "cumpleanos" && <Cumpleanos data={miembros} />}
         {tab === "campamento" && <CampamentoDB data={data} />}
-        {tab === "calendario" && <><EventoForm data={data} director={director} /><Calendario error={google.error} eventos={[...google.eventos, ...data.events.map((e) => ({ id: String(e.id), titulo: e.title, inicio: e.at_time ? `${e.day}T${e.at_time}:00` : e.day, fin: "", todoElDia: !e.at_time, lugar: e.place ?? "", descripcion: e.description ?? "" }))].sort((a, b) => new Date(a.todoElDia ? a.inicio + "T00:00:00" : a.inicio).getTime() - new Date(b.todoElDia ? b.inicio + "T00:00:00" : b.inicio).getTime())} /></>}
+        {tab === "calendario" && <><Calendario error={google.error} eventos={[...google.eventos, ...data.events.map((e) => ({ id: String(e.id), titulo: e.title, inicio: e.at_time ? `${e.day}T${e.at_time}:00` : e.day, fin: "", todoElDia: !e.at_time, lugar: e.place ?? "", descripcion: e.description ?? "" }))].sort((a, b) => new Date(a.todoElDia ? a.inicio + "T00:00:00" : a.inicio).getTime() - new Date(b.todoElDia ? b.inicio + "T00:00:00" : b.inicio).getTime())} /></>}
         {tab === "metas" && <Metas data={data} />}
         {students.filter((s) => s.id === editando).map((s) => (
           <div key={s.id} role="dialog" aria-label={`Editar a ${s.name}`} className="fixed inset-0 z-20 bg-black/50 overflow-y-auto p-3">
