@@ -1,4 +1,4 @@
-# Ministerio Juvenil IBBA
+# mjibba-dashboard · Ministerio Juvenil IBBA
 
 Seguimiento de las clases de jóvenes. Cada clase entra con su contraseña; directores ven todas.
 
