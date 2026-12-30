@@ -188,6 +188,15 @@ export async function campAdd(classId: string, studentId: number) {
   await q("insert into camp_signups (class_id,student_id) values ($1,$2) on conflict do nothing", [classId, studentId]);
   refresh();
 }
+/** Joven que todavía no está en la clase: crea su ficha y lo inscribe de una vez. */
+export async function campAddNew(classId: string, f: FormData) {
+  await auth.requireClass(classId);
+  await q(
+    `with s as (insert into students (class_id,name,gender) values ($1,$2,$3) returning class_id,id)
+     insert into camp_signups (class_id,student_id) select class_id,id from s`,
+    [classId, need(str(f, "name"), "el nombre"), str(f, "gender")]);
+  refresh();
+}
 export async function campTeacher(classId: string, studentId: number, teacherId: number | null) {
   await auth.requireClass(classId);
   await checkTeacher(classId, teacherId);

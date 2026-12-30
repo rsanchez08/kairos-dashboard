@@ -1,5 +1,5 @@
 "use client";
-import { campAdd, campTeacher, campSave, campRemove } from "@/app/actions";
+import { campAdd, campAddNew, campTeacher, campSave, campRemove } from "@/app/actions";
 import type { ClassData, CampSignup } from "@/lib/types";
 import { Panel, Field, Confirm, input, btn } from "./ui";
 
@@ -26,13 +26,23 @@ export default function CampamentoDB({ data }: { data: ClassData }) {
         ))}
       </div>
 
-      {rest.length > 0 && (
-        <Panel title={`Inscribir al campamento (${rest.length} sin inscribir)`}>
-          <div className="flex flex-wrap gap-2">
-            {rest.map((s) => <button key={s.id} onClick={() => campAdd(id, s.id)} className="border rounded-lg px-3 py-1 text-sm cursor-pointer">+ {s.name}</button>)}
-          </div>
-        </Panel>
-      )}
+      <Panel title="➕ Agregar joven al campamento">
+        <div className="space-y-4">
+          <form action={campAddNew.bind(null, id)} className="grid sm:grid-cols-[1fr_auto_auto] gap-2 items-end">
+            <Field label="Joven nuevo (nombre)"><input name="name" required className={input} /></Field>
+            <Field label="Género"><select name="gender" required className={input}><option value="">—</option><option value="M">Hombre</option><option value="F">Mujer</option></select></Field>
+            <button className={btn}>+ Agregar</button>
+          </form>
+          {rest.length > 0 && (
+            <div>
+              <p className="text-xs text-slate-500 mb-2">O tocá uno de la clase ({rest.length} sin inscribir):</p>
+              <div className="flex flex-wrap gap-2">
+                {rest.map((s) => <button key={s.id} onClick={() => campAdd(id, s.id)} className="border rounded-lg px-3 py-1 text-sm cursor-pointer">+ {s.name}</button>)}
+              </div>
+            </div>
+          )}
+        </div>
+      </Panel>
 
       <div className="grid md:grid-cols-2 gap-4">
         {columns.map((t) => {
