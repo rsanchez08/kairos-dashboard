@@ -76,14 +76,16 @@ create table if not exists registrations (
 );
 
 insert into classes (id, name, ages, orden) values
-  ('ancla','Ancla Firme / Más que Vencedores','11-12 años',1),
-  ('dunamis','Dunamis / Timoteo','13-14 años',2),
-  ('moriah','Moriah','15 años',3),
-  ('hebron','Hebrón','16-17 años',4),
-  ('kairos','Kairós','18-19 años',5),
-  ('siquem','Siquem','20-22 años',6),
-  ('piedra','Piedra Angular','Mayores de 23',7)
-on conflict (id) do nothing;
+  ('ancla','Ancla Firme','11 años',1),
+  ('vencedores','Más que Vencedores','12 años',2),
+  ('dunamis','Dunamis','13 años',3),
+  ('timoteo','Timoteo','14 años',4),
+  ('moriah','Moriah','15 años',5),
+  ('hebron','Hebrón','16-17 años',6),
+  ('kairos','Kairós','18-19 años',7),
+  ('siquem','Siquem','20-22 años',8),
+  ('piedra','Piedra Angular','Mayores de 23',9)
+on conflict (id) do update set name=excluded.name, ages=excluded.ages, orden=excluded.orden;
 
 -- La lista del campamento es independiente de la lista de jóvenes: guarda su propio nombre.
 alter table camp_signups add column if not exists id serial;
@@ -99,8 +101,8 @@ alter table camp_signups alter column student_id drop not null;
 alter table classes add column if not exists min_age int;
 alter table classes add column if not exists max_age int;
 update classes c set min_age=v.a, max_age=v.b
-  from (values ('ancla',11,12),('dunamis',13,14),('moriah',15,15),('hebron',16,17),('kairos',18,19),('siquem',20,22),('piedra',23,200)) v(id,a,b)
-  where c.id=v.id and c.min_age is null;
+  from (values ('ancla',11,11),('vencedores',12,12),('dunamis',13,13),('timoteo',14,14),('moriah',15,15),('hebron',16,17),('kairos',18,19),('siquem',20,22),('piedra',23,200)) v(id,a,b)
+  where c.id=v.id;
 alter table students add column if not exists moved_from text;
 alter table students add column if not exists moved_on date;
 alter table students add column if not exists moved_seen boolean not null default false;
