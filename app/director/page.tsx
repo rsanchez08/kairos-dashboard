@@ -14,22 +14,49 @@ export default async function Page() {
        (select count(a.student_id)::int from meetings m left join attendance a on a.meeting_id=m.id
           where m.class_id=c.id group by m.id, m.day order by m.day desc limit 1) last
      from classes c order by c.orden`);
+  const total = rows.reduce((a, c) => a + c.students, 0);
+  const sinMaestro = rows.reduce((a, c) => a + c.unassigned, 0);
   return (
-    <main className="max-w-3xl mx-auto w-full p-4 space-y-3">
-      <div className="flex justify-between items-center">
-        <Image src="/logo-mano.png" alt="Jóvenes IBBA" width={44} height={44} />
-        <h1 className="flex-1 ml-2 text-xl font-bold">Directores · Todas las clases</h1>
-        <form action={logoutAction}><button className="text-sm underline cursor-pointer">Salir</button></form>
-      </div>
-      {rows.map((c) => (
-        <div key={c.id} className="bg-white rounded-xl shadow p-4">
-          <Link href={`/clase/${c.id}`} className="font-semibold underline">{c.name}</Link>
-          <p className="text-sm text-slate-500">
-            {c.ages} · {c.students} jóvenes · {c.unassigned} sin maestro · última asistencia: {c.last ?? "—"}
-          </p>
-          <PasswordForm classId={c.id} has={c.has} />
+    <>
+      <header className="text-white bg-gradient-to-br from-[#10434f] via-[#14606a] to-[#1b7f74]">
+        <div className="max-w-5xl mx-auto px-4 pt-4 pb-14 flex items-center gap-3">
+          <Image src="/logo-mano.png" alt="Jóvenes IBBA" width={44} height={44} className="rounded-xl bg-white" />
+          <div className="flex-1">
+            <h1 className="text-lg font-bold leading-tight">Panel de Directores</h1>
+            <p className="text-xs text-sky-200">Ministerio Juvenil IBBA</p>
+          </div>
+          <form action={logoutAction}><button className="rounded-full bg-white/15 hover:bg-white/25 px-3 py-1.5 text-xs font-medium cursor-pointer">Salir</button></form>
         </div>
-      ))}
-    </main>
+      </header>
+      <main className="max-w-5xl mx-auto w-full px-4 pb-8 -mt-10 space-y-4">
+        <div className="grid grid-cols-3 gap-2">
+          {[["Clases", rows.length], ["Jóvenes", total], ["Sin maestro", sinMaestro]].map(([l, v]) => (
+            <div key={l} className="bg-white shadow p-3 text-center">
+              <p className="text-2xl font-bold">{v}</p>
+              <p className="text-xs text-slate-500">{l}</p>
+            </div>
+          ))}
+        </div>
+        <div className="grid md:grid-cols-2 gap-3">
+          {rows.map((c) => (
+            <div key={c.id} className="bg-white shadow p-4">
+              <Link href={`/clase/${c.id}`} className="flex items-center justify-between gap-3 group">
+                <div>
+                  <p className="font-semibold group-hover:text-[#0f766e]">{c.name}</p>
+                  <p className="text-xs text-slate-500">{c.ages}</p>
+                </div>
+                <span className="shrink-0 rounded-full bg-[#e6f4f3] text-[#0f766e] text-xs font-semibold px-3 py-1.5">Ver clase →</span>
+              </Link>
+              <div className="mt-3 flex flex-wrap gap-2 text-xs">
+                <span className="rounded-lg bg-slate-100 px-2 py-1">{c.students} jóvenes</span>
+                {c.unassigned > 0 && <span className="rounded-lg bg-amber-100 text-amber-900 px-2 py-1">{c.unassigned} sin maestro</span>}
+                <span className="rounded-lg bg-slate-100 px-2 py-1">Última asistencia: {c.last ?? "—"}</span>
+              </div>
+              <PasswordForm classId={c.id} has={c.has} />
+            </div>
+          ))}
+        </div>
+      </main>
+    </>
   );
 }

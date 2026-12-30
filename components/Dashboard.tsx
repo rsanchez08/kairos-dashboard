@@ -44,24 +44,27 @@ export default function Dashboard({ data, director, classes }: { data: ClassData
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="text-white shadow-lg bg-[#14505c]">
-        <div className="max-w-6xl mx-auto px-4 py-3 flex items-center gap-3">
-          <Image src="/logo-mano.png" alt="Jóvenes IBBA" width={52} height={52} className="rounded-lg bg-white" />
+      <header className="sticky top-0 z-10 text-white bg-gradient-to-br from-[#10434f] via-[#14606a] to-[#1b7f74] shadow-md">
+        <div className="max-w-6xl mx-auto px-4 pt-3 flex items-center gap-3">
+          <Image src="/logo-mano.png" alt="Jóvenes IBBA" width={44} height={44} className="rounded-xl bg-white ring-2 ring-white/30" />
           <div className="flex-1 min-w-0">
-            <h1 className="text-xl font-bold tracking-wide">{clase.name}</h1>
-            <p className="text-sm text-[#7dd3fc]">{clase.ages} · Panel de Seguimiento</p>
+            <h1 className="text-lg font-bold leading-tight truncate">{clase.name}</h1>
+            <p className="text-xs text-sky-200">{clase.ages} · {students.length} jóvenes · {teachers.length} maestros</p>
           </div>
-          {director && <Link href="/director" className="text-sm underline">Todas las clases</Link>}
-          <form action={logoutAction}><button className="text-sm underline cursor-pointer">Salir</button></form>
+          <div className="flex gap-1 text-xs font-medium">
+            {director && <Link href="/director" className="rounded-full bg-white/15 hover:bg-white/25 px-3 py-1.5">Clases</Link>}
+            <form action={logoutAction}><button className="rounded-full bg-white/15 hover:bg-white/25 px-3 py-1.5 cursor-pointer">Salir</button></form>
+          </div>
         </div>
-        <div className="max-w-6xl mx-auto px-2 flex gap-1 overflow-x-auto whitespace-nowrap [scrollbar-width:none]">
+        <nav className="max-w-6xl mx-auto px-3 py-3 flex gap-1.5 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {TABS.map(([id, label]) => (
-            <button key={id} onClick={() => setTab(id)} className="shrink-0 px-4 py-2.5 text-sm font-medium rounded-t-lg cursor-pointer"
-              style={{ backgroundColor: tab === id ? "#f1f3f5" : "transparent", color: tab === id ? "#14505c" : "#7dd3fc" }}>
+            <button key={id} aria-current={tab === id ? "page" : undefined}
+              onClick={(e) => { setTab(id); e.currentTarget.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); }}
+              className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-medium cursor-pointer transition ${tab === id ? "bg-white text-[#10434f] shadow" : "text-sky-100 hover:bg-white/15"}`}>
               {label}
             </button>
           ))}
-        </div>
+        </nav>
       </header>
 
       <main className="max-w-6xl mx-auto w-full px-3 sm:px-4 py-4 space-y-6 flex-1">
