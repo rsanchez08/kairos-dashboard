@@ -12,7 +12,7 @@ create table if not exists login_attempts (account text not null, at timestamptz
 create table if not exists teachers (
   id serial primary key, class_id text not null references classes(id),
   name text not null, gender text not null check (gender in ('M','F')),
-  color text not null default '#0F1C36', active boolean not null default true,
+  color text not null default '#14505c', active boolean not null default true,
   unique (class_id, id), unique (class_id, name)
 );
 create table if not exists students (

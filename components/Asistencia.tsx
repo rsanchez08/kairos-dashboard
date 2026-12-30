@@ -72,15 +72,15 @@ export default function Asistencia({ data }: { data: AsistenciaRow[] }) {
     <div className="space-y-6">
       {/* Filters */}
       <div className="bg-white rounded-xl shadow p-4 flex flex-wrap gap-3 items-center">
-        <div className="flex rounded-lg overflow-hidden border" style={{ borderColor: "#F5B83D" }}>
+        <div className="flex rounded-lg overflow-hidden border" style={{ borderColor: "#7dd3fc" }}>
           {(["todo","mes","semana"] as const).map((f) => (
             <button
               key={f}
               onClick={() => { setFiltro(f); setSelectedIndex(null); }}
               className="px-4 py-2 text-sm font-medium transition-colors cursor-pointer"
               style={{
-                backgroundColor: filtro === f ? "#0F1C36" : "white",
-                color: filtro === f ? "white" : "#B8841A",
+                backgroundColor: filtro === f ? "#14505c" : "white",
+                color: filtro === f ? "white" : "#0f766e",
               }}
             >
               {f === "todo" ? "Todo" : f === "mes" ? "Mes" : "Semana"}
@@ -93,7 +93,7 @@ export default function Asistencia({ data }: { data: AsistenciaRow[] }) {
             value={mesSeleccionado}
             onChange={(e) => { setMesSeleccionado(Number(e.target.value)); setSelectedIndex(null); }}
             className="border rounded-lg px-3 py-2 text-sm outline-none"
-            style={{ borderColor: "#F5B83D" }}
+            style={{ borderColor: "#7dd3fc" }}
           >
             {MESES.map((m, i) => <option key={i} value={i}>{m}</option>)}
           </select>
@@ -104,7 +104,7 @@ export default function Asistencia({ data }: { data: AsistenciaRow[] }) {
             value={semanaSeleccionada}
             onChange={(e) => { setSemanaSeleccionada(Number(e.target.value)); setSelectedIndex(null); }}
             className="border rounded-lg px-3 py-2 text-sm outline-none"
-            style={{ borderColor: "#F5B83D" }}
+            style={{ borderColor: "#7dd3fc" }}
           >
             {semanas.map((s) => <option key={s} value={s}>Semana {s}</option>)}
           </select>
@@ -124,7 +124,7 @@ export default function Asistencia({ data }: { data: AsistenciaRow[] }) {
 
       {/* Chart */}
       <div className="bg-white rounded-xl shadow p-3 sm:p-5">
-        <h2 className="font-semibold mb-1" style={{ color: "#0F1C36" }}>Asistencia por reunión</h2>
+        <h2 className="font-semibold mb-1" style={{ color: "#14505c" }}>Asistencia por reunión</h2>
         <p className="text-xs mb-4" style={{ color: "#94a3b8" }}>Haz clic en una barra para ver los asistentes</p>
         <ResponsiveContainer width="100%" height={260}>
           <BarChart data={chartData} onClick={(e) => {
@@ -141,7 +141,7 @@ export default function Asistencia({ data }: { data: AsistenciaRow[] }) {
               {chartData.map((_, i) => (
                 <Cell
                   key={i}
-                  fill={i === selectedIndex ? "#0F1C36" : "#B8841A"}
+                  fill={i === selectedIndex ? "#14505c" : "#0f766e"}
                 />
               ))}
             </Bar>
@@ -151,13 +151,13 @@ export default function Asistencia({ data }: { data: AsistenciaRow[] }) {
 
       {/* Selected session detail */}
       {selectedSession && (
-        <div className="bg-white rounded-xl shadow p-5 border-2" style={{ borderColor: "#0F1C36" }}>
+        <div className="bg-white rounded-xl shadow p-5 border-2" style={{ borderColor: "#14505c" }}>
           <div className="flex justify-between items-center mb-3">
-            <h3 className="font-semibold" style={{ color: "#0F1C36" }}>
+            <h3 className="font-semibold" style={{ color: "#14505c" }}>
               Reunión del {selectedSession.fecha}
             </h3>
             <div className="flex items-center gap-3">
-              <span className="text-sm px-3 py-1 rounded-full text-white" style={{ backgroundColor: "#B8841A" }}>
+              <span className="text-sm px-3 py-1 rounded-full text-white" style={{ backgroundColor: "#0f766e" }}>
                 {selectedSession.asistentes.length} asistentes
               </span>
               <button onClick={() => setSelectedIndex(null)} className="text-slate-400 hover:text-slate-600 cursor-pointer text-lg leading-none">✕</button>
@@ -165,7 +165,7 @@ export default function Asistencia({ data }: { data: AsistenciaRow[] }) {
           </div>
           <div className="flex flex-wrap gap-2">
             {selectedSession.asistentes.map((a, i) => (
-              <span key={i} className="text-sm px-3 py-1 rounded-full" style={{ backgroundColor: "#f6f3ec", color: "#0F1C36" }}>
+              <span key={i} className="text-sm px-3 py-1 rounded-full" style={{ backgroundColor: "#f1f3f5", color: "#14505c" }}>
                 {a}
               </span>
             ))}
@@ -175,7 +175,7 @@ export default function Asistencia({ data }: { data: AsistenciaRow[] }) {
 
       {/* List */}
       <div className="bg-white rounded-xl shadow p-3 sm:p-5">
-        <h2 className="font-semibold mb-4" style={{ color: "#0F1C36" }}>Historial</h2>
+        <h2 className="font-semibold mb-4" style={{ color: "#14505c" }}>Historial</h2>
         <div className="space-y-3">
           {[...filtered].reverse().map((r, i) => (
             <div
@@ -185,8 +185,8 @@ export default function Asistencia({ data }: { data: AsistenciaRow[] }) {
               onClick={() => setSelectedIndex(filtered.length - 1 - i === selectedIndex ? null : filtered.length - 1 - i)}
             >
               <div className="flex justify-between items-center mb-2">
-                <span className="font-medium text-sm" style={{ color: "#0F1C36" }}>{r.fecha}</span>
-                <span className="text-xs px-2 py-1 rounded-full text-white" style={{ backgroundColor: "#B8841A" }}>
+                <span className="font-medium text-sm" style={{ color: "#14505c" }}>{r.fecha}</span>
+                <span className="text-xs px-2 py-1 rounded-full text-white" style={{ backgroundColor: "#0f766e" }}>
                   {r.asistentes.length} asistentes
                 </span>
               </div>
@@ -202,8 +202,8 @@ export default function Asistencia({ data }: { data: AsistenciaRow[] }) {
 function StatCard({ label, value, sub }: { label: string; value: number; sub: string }) {
   return (
     <div className="bg-white rounded-xl shadow p-3 sm:p-5 text-center">
-      <p className="text-[10px] sm:text-xs font-medium uppercase tracking-wide mb-1" style={{ color: "#B8841A" }}>{label}</p>
-      <p className="text-3xl sm:text-4xl font-bold" style={{ color: "#0F1C36" }}>{value}</p>
+      <p className="text-[10px] sm:text-xs font-medium uppercase tracking-wide mb-1" style={{ color: "#0f766e" }}>{label}</p>
+      <p className="text-3xl sm:text-4xl font-bold" style={{ color: "#14505c" }}>{value}</p>
       <p className="text-xs mt-1" style={{ color: "#94a3b8" }}>{sub}</p>
     </div>
   );

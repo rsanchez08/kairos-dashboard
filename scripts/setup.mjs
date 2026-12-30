@@ -22,7 +22,7 @@ await db.query(read("../db/schema.sql"));
 
 const { rows } = await db.query("select 1 from teachers where class_id='kairos' limit 1");
 if (!rows.length) {
-  const teachers = [["Kevin", "M", "#0F1C36"], ["René", "M", "#B8841A"], ["Cristina", "F", "#9a6f12"], ["Karol", "F", "#0f766e"]];
+  const teachers = [["Kevin", "M", "#14505c"], ["René", "M", "#0f766e"], ["Cristina", "F", "#3f8f5f"], ["Karol", "F", "#0e7490"]];
   const id = {};
   for (const [n, g, c] of teachers)
     id[n] = (await db.query("insert into teachers (class_id,name,gender,color) values ('kairos',$1,$2,$3) returning id", [n, g, c])).rows[0].id;

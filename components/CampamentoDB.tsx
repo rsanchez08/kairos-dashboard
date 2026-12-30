@@ -20,7 +20,7 @@ export default function CampamentoDB({ data }: { data: ClassData }) {
       <div className="grid grid-cols-3 gap-2 text-center">
         {[["Inscritos", String(rows.length)], ["Pagados", String(rows.filter((r) => owes(r.c) === 0).length)], ["Faltante", colones(rows.filter((r) => r.c.confirmed).reduce((a, r) => a + owes(r.c), 0))]].map(([l, v]) => (
           <div key={l} className="bg-white rounded-xl shadow p-3">
-            <p className="text-xs uppercase text-[#B8841A]">{l}</p>
+            <p className="text-xs uppercase text-[#0f766e]">{l}</p>
             <p className="text-2xl font-bold">{v}</p>
           </div>
         ))}

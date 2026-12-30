@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 const NIVEL_LABELS: Record<string, { label: string; color: string }> = {
-  "1": { label: "Nuevo creyente",         color: "#B8841A" },
+  "1": { label: "Nuevo creyente",         color: "#0f766e" },
   "2": { label: "Nuevo miembro",          color: "#0d9488" },
   "3": { label: "Servidor fiel",          color: "#16a34a" },
   "4": { label: "Maduro espiritualmente", color: "#7c3aed" },
@@ -59,14 +59,14 @@ export default function Distribucion({
           <p className="text-xs font-medium uppercase tracking-wide mb-1 leading-tight" style={{ color: "#f97316" }}>
             No bautizado
           </p>
-          <p className="text-4xl font-bold" style={{ color: "#0F1C36" }}>{noBautizadoCount}</p>
+          <p className="text-4xl font-bold" style={{ color: "#14505c" }}>{noBautizadoCount}</p>
         </div>
         {Object.entries(NIVEL_LABELS).map(([n, { label, color }]) => (
           <div key={n} className="bg-white rounded-xl shadow p-4 text-center">
             <p className="text-xs font-medium uppercase tracking-wide mb-1 leading-tight" style={{ color }}>
               {label}
             </p>
-            <p className="text-4xl font-bold" style={{ color: "#0F1C36" }}>{nivelCount[n] ?? 0}</p>
+            <p className="text-4xl font-bold" style={{ color: "#14505c" }}>{nivelCount[n] ?? 0}</p>
           </div>
         ))}
       </div>
@@ -75,7 +75,7 @@ export default function Distribucion({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {Object.entries(distribucion).map(([lider, jovenesList]) => (
           <div key={lider} className="bg-white rounded-xl shadow overflow-hidden">
-            <div className="px-5 py-3 flex justify-between items-center" style={{ backgroundColor: colores[lider] ?? "#0F1C36" }}>
+            <div className="px-5 py-3 flex justify-between items-center" style={{ backgroundColor: colores[lider] ?? "#14505c" }}>
               <h3 className="text-white font-semibold">{lider}</h3>
               <span className="text-white text-sm opacity-80">{jovenesList.length} jóvenes</span>
             </div>
@@ -97,7 +97,7 @@ export default function Distribucion({
 
       {/* Lista completa con filtros */}
       <div className="bg-white rounded-xl shadow p-5">
-        <h2 className="font-semibold mb-4" style={{ color: "#0F1C36" }}>
+        <h2 className="font-semibold mb-4" style={{ color: "#14505c" }}>
           Lista completa · {jovenes.length} jóvenes
         </h2>
 
@@ -109,13 +109,13 @@ export default function Distribucion({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="flex-1 min-w-36 border rounded-lg px-3 py-2 text-sm outline-none"
-            style={{ borderColor: "#F5B83D" }}
+            style={{ borderColor: "#7dd3fc" }}
           />
           <select
             value={filtroLider}
             onChange={(e) => setFiltroLider(e.target.value)}
             className="border rounded-lg px-3 py-2 text-sm outline-none"
-            style={{ borderColor: "#F5B83D" }}
+            style={{ borderColor: "#7dd3fc" }}
           >
             <option value="Todos">Todos los líderes</option>
             {lideres.map((l) => <option key={l}>{l}</option>)}
@@ -124,7 +124,7 @@ export default function Distribucion({
             value={filtroNivel}
             onChange={(e) => setFiltroNivel(e.target.value)}
             className="border rounded-lg px-3 py-2 text-sm outline-none"
-            style={{ borderColor: "#F5B83D" }}
+            style={{ borderColor: "#7dd3fc" }}
           >
             <option value="Todos">Todos los niveles</option>
             <option value="No bautizado">No bautizado</option>
@@ -143,7 +143,7 @@ export default function Distribucion({
             return (
               <div key={i} className="flex items-center justify-between border rounded-lg px-3 py-2 gap-2" style={{ borderColor: "#e2e8f0" }}>
                 <div className="min-w-0">
-                  <span className="text-sm truncate block" style={{ color: "#0F1C36" }}>{j.nombre}</span>
+                  <span className="text-sm truncate block" style={{ color: "#14505c" }}>{j.nombre}</span>
                   {liderByJoven[j.nombre.trim()] && (
                     <span className="text-xs" style={{ color: "#94a3b8" }}>{liderByJoven[j.nombre.trim()]}</span>
                   )}

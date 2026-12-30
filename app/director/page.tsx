@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { requireDirector } from "@/lib/auth";
 import { q } from "@/lib/db";
 import { logoutAction } from "@/app/actions";
@@ -16,7 +17,8 @@ export default async function Page() {
   return (
     <main className="max-w-3xl mx-auto w-full p-4 space-y-3">
       <div className="flex justify-between items-center">
-        <h1 className="text-xl font-bold">Directores · Todas las clases</h1>
+        <Image src="/logo-mano.png" alt="Jóvenes IBBA" width={44} height={44} />
+        <h1 className="flex-1 ml-2 text-xl font-bold">Directores · Todas las clases</h1>
         <form action={logoutAction}><button className="text-sm underline cursor-pointer">Salir</button></form>
       </div>
       {rows.map((c) => (

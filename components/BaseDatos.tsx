@@ -29,7 +29,7 @@ function nombreEnBD(jovenNombre: string, miembros: Miembro[]): boolean {
 }
 
 const DISC_COLORS: Record<string, string> = {
-  "Lo estoy llevando": "#B8841A",
+  "Lo estoy llevando": "#0f766e",
   "Ya lo llevé": "#16a34a",
   "No": "#94a3b8",
   "": "#94a3b8",
@@ -68,7 +68,7 @@ export default function BaseDatos({ data, jovenes }: { data: Miembro[]; jovenes:
         <button
           onClick={() => setVistaFaltantes(false)}
           className="px-4 py-2 text-sm font-medium rounded-lg cursor-pointer transition-colors"
-          style={{ backgroundColor: !vistaFaltantes ? "#0F1C36" : "#e2e8f0", color: !vistaFaltantes ? "white" : "#475569" }}
+          style={{ backgroundColor: !vistaFaltantes ? "#14505c" : "#e2e8f0", color: !vistaFaltantes ? "white" : "#475569" }}
         >
           Registros ({data.length})
         </button>
@@ -91,13 +91,13 @@ export default function BaseDatos({ data, jovenes }: { data: Miembro[]; jovenes:
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="flex-1 min-w-48 border rounded-lg px-3 py-2 text-sm outline-none"
-              style={{ borderColor: "#F5B83D" }}
+              style={{ borderColor: "#7dd3fc" }}
             />
             <select
               value={filtroDisc}
               onChange={(e) => setFiltroDisc(e.target.value)}
               className="border rounded-lg px-3 py-2 text-sm outline-none"
-              style={{ borderColor: "#F5B83D" }}
+              style={{ borderColor: "#7dd3fc" }}
             >
               <option>Todos</option>
               <option>Lo estoy llevando</option>
@@ -111,7 +111,7 @@ export default function BaseDatos({ data, jovenes }: { data: Miembro[]; jovenes:
           <div className="bg-white rounded-xl shadow overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
-                <thead style={{ backgroundColor: "#0F1C36", color: "white" }}>
+                <thead style={{ backgroundColor: "#14505c", color: "white" }}>
                   <tr>
                     <th className="px-4 py-3 text-left font-medium">Nombre</th>
                     <th className="px-4 py-3 text-left font-medium">Teléfono</th>
@@ -124,7 +124,7 @@ export default function BaseDatos({ data, jovenes }: { data: Miembro[]; jovenes:
                 <tbody>
                   {filtered.map((m, i) => (
                     <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-slate-50"}>
-                      <td className="px-4 py-3 font-medium" style={{ color: "#0F1C36" }}>{m.nombre}</td>
+                      <td className="px-4 py-3 font-medium" style={{ color: "#14505c" }}>{m.nombre}</td>
                       <td className="px-4 py-3" style={{ color: "#64748b" }}>{m.telefono}</td>
                       <td className="px-4 py-3" style={{ color: "#64748b" }}>{m.nacimiento || "—"}</td>
                       <td className="px-4 py-3" style={{ color: "#64748b" }}>{m.bautismo || "—"}</td>
@@ -154,7 +154,7 @@ export default function BaseDatos({ data, jovenes }: { data: Miembro[]; jovenes:
             {faltantes.map((j, i) => (
               <div key={i} className="flex items-center justify-between border rounded-lg px-4 py-3"
                 style={{ borderColor: "#fca5a5", backgroundColor: "#fff5f5" }}>
-                <span className="text-sm font-medium" style={{ color: "#0F1C36" }}>{j.nombre}</span>
+                <span className="text-sm font-medium" style={{ color: "#14505c" }}>{j.nombre}</span>
                 {j.noBautizado && (
                   <span className="text-xs px-2 py-0.5 rounded-full text-white ml-2 shrink-0"
                     style={{ backgroundColor: "#f97316" }}>No bautizado</span>
@@ -171,8 +171,8 @@ export default function BaseDatos({ data, jovenes }: { data: Miembro[]; jovenes:
 function StatCard({ label, value }: { label: string; value: number }) {
   return (
     <div className="bg-white rounded-xl shadow p-3 sm:p-5 text-center">
-      <p className="text-[10px] sm:text-xs font-medium uppercase tracking-wide mb-1" style={{ color: "#B8841A" }}>{label}</p>
-      <p className="text-3xl sm:text-4xl font-bold" style={{ color: "#0F1C36" }}>{value}</p>
+      <p className="text-[10px] sm:text-xs font-medium uppercase tracking-wide mb-1" style={{ color: "#0f766e" }}>{label}</p>
+      <p className="text-3xl sm:text-4xl font-bold" style={{ color: "#14505c" }}>{value}</p>
     </div>
   );
 }

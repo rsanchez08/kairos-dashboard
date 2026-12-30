@@ -12,7 +12,7 @@ export default function PasswordForm({ classId, has }: { classId: string; has: b
   const ref = useRef<HTMLInputElement>(null);
   return (
     <details className="mt-2 text-sm">
-      <summary className="cursor-pointer text-[#B8841A]">{has ? "Cambiar contraseña de maestros" : "Crear contraseña de maestros"}</summary>
+      <summary className="cursor-pointer text-[#0f766e]">{has ? "Cambiar contraseña de maestros" : "Crear contraseña de maestros"}</summary>
       <form action={action} className="flex gap-2 mt-2 items-center">
         <input type="hidden" name="class_id" value={classId} />
         <input ref={ref} type="password" name="password" minLength={8} required autoComplete="new-password" placeholder="Mínimo 8" className={input} />

@@ -11,7 +11,7 @@ export default function Reparto({ data }: { data: ClassData }) {
         <form action={addTeacher.bind(null, id)} className="grid sm:grid-cols-4 gap-3 items-end">
           <Field label="Nombre"><input name="name" required className={input} /></Field>
           <Field label="Género"><select name="gender" className={input}><option value="M">Hombre</option><option value="F">Mujer</option></select></Field>
-          <Field label="Color"><input type="color" name="color" defaultValue="#0F1C36" className={input + " h-10"} /></Field>
+          <Field label="Color"><input type="color" name="color" defaultValue="#14505c" className={input + " h-10"} /></Field>
           <button className={btn}>Agregar maestro</button>
         </form>
         {data.teachers.map((t) => (

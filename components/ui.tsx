@@ -1,12 +1,12 @@
 "use client";
-export const input = "border rounded-lg px-3 py-2 text-sm bg-white outline-none w-full border-[#F5B83D]";
-export const btn = "px-4 py-2 text-sm font-medium rounded-lg cursor-pointer bg-[#0F1C36] text-white";
-export const link = "text-xs underline cursor-pointer text-[#B8841A]";
+export const input = "border rounded-lg px-3 py-2 text-sm bg-white outline-none w-full border-[#7dd3fc]";
+export const btn = "px-4 py-2 text-sm font-medium rounded-lg cursor-pointer bg-[#2f7d5b] text-white";
+export const link = "text-xs underline cursor-pointer text-[#0f766e]";
 
 export function Panel({ title, children, open }: { title: string; children: React.ReactNode; open?: boolean }) {
   return (
     <details className="bg-white rounded-xl shadow p-4" open={open}>
-      <summary className="font-semibold cursor-pointer text-[#0F1C36]">{title}</summary>
+      <summary className="font-semibold cursor-pointer text-[#14505c]">{title}</summary>
       <div className="mt-3">{children}</div>
     </details>
   );

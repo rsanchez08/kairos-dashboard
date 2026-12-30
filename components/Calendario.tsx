@@ -18,7 +18,7 @@ export default function Calendario({ eventos, error }: { eventos: EventoCal[]; e
     return (
       <div className="bg-white rounded-xl border p-8 text-center" style={{ borderColor: "#e2e8f0" }}>
         <p className="text-4xl mb-2">📅</p>
-        <p className="font-semibold" style={{ color: "#0F1C36" }}>
+        <p className="font-semibold" style={{ color: "#14505c" }}>
           {error === "sin-calendario" ? "Aún no hay un calendario conectado" : "No se pudo leer el calendario"}
         </p>
         <p className="text-sm mt-1" style={{ color: "#64748b" }}>
@@ -46,8 +46,8 @@ export default function Calendario({ eventos, error }: { eventos: EventoCal[]; e
   return (
     <div className="space-y-6">
       {sig && (
-        <div className="rounded-xl p-5 text-white" style={{ backgroundColor: "#0F1C36" }}>
-          <p className="text-xs uppercase tracking-widest" style={{ color: "#F5B83D" }}>Próxima fecha</p>
+        <div className="rounded-xl p-5 text-white" style={{ backgroundColor: "#14505c" }}>
+          <p className="text-xs uppercase tracking-widest" style={{ color: "#7dd3fc" }}>Próxima fecha</p>
           <p className="text-xl font-bold mt-1">{sig.titulo}</p>
           <p className="text-sm opacity-80">
             {DIAS[sig.d.getDay()]} {sig.d.getDate()} de {MESES[sig.d.getMonth()].toLowerCase()}
@@ -60,16 +60,16 @@ export default function Calendario({ eventos, error }: { eventos: EventoCal[]; e
         const [y, m] = k.split("-").map(Number);
         return (
           <section key={k}>
-            <h2 className="font-bold mb-2" style={{ color: "#0F1C36" }}>{MESES[m]} {y}</h2>
+            <h2 className="font-bold mb-2" style={{ color: "#14505c" }}>{MESES[m]} {y}</h2>
             <div className="bg-white rounded-xl border divide-y" style={{ borderColor: "#e2e8f0" }}>
               {lista.map((e) => (
                 <div key={e.id} className="flex gap-4 p-4 items-start">
-                  <div className="w-12 text-center shrink-0 rounded-lg py-1" style={{ backgroundColor: "#f6f3ec" }}>
-                    <div className="text-xs" style={{ color: "#B8841A" }}>{DIAS[e.d.getDay()]}</div>
-                    <div className="text-lg font-bold" style={{ color: "#0F1C36" }}>{e.d.getDate()}</div>
+                  <div className="w-12 text-center shrink-0 rounded-lg py-1" style={{ backgroundColor: "#f1f3f5" }}>
+                    <div className="text-xs" style={{ color: "#0f766e" }}>{DIAS[e.d.getDay()]}</div>
+                    <div className="text-lg font-bold" style={{ color: "#14505c" }}>{e.d.getDate()}</div>
                   </div>
                   <div className="min-w-0">
-                    <p className="font-semibold" style={{ color: "#0F1C36" }}>{e.titulo}</p>
+                    <p className="font-semibold" style={{ color: "#14505c" }}>{e.titulo}</p>
                     <p className="text-xs" style={{ color: "#64748b" }}>
                       {e.todoElDia ? "Todo el día" : e.d.toLocaleTimeString("es-CR", { hour: "numeric", minute: "2-digit" })}
                       {e.lugar && ` · ${e.lugar}`}

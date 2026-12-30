@@ -74,7 +74,7 @@ export default function Cumpleanos({ data }: { data: Miembro[] }) {
       {/* Próximos cumpleaños */}
       {proximos.length > 0 && (
         <div className="bg-white rounded-xl shadow p-5">
-          <h2 className="font-semibold mb-3" style={{ color: "#0F1C36" }}>
+          <h2 className="font-semibold mb-3" style={{ color: "#14505c" }}>
             🎂 Próximos 30 días
           </h2>
           <div className="flex flex-wrap gap-3">
@@ -85,12 +85,12 @@ export default function Cumpleanos({ data }: { data: Miembro[] }) {
                 <div key={i} className="flex items-center gap-3 border rounded-xl px-4 py-3"
                   style={{ borderColor: esHoy ? "#f97316" : "#e2e8f0", backgroundColor: esHoy ? "#fff7ed" : "white", minWidth: "200px" }}>
                   <div className="text-center w-10 shrink-0">
-                    <p className="text-lg font-bold" style={{ color: esHoy ? "#f97316" : "#0F1C36" }}>{m.birth.day}</p>
+                    <p className="text-lg font-bold" style={{ color: esHoy ? "#f97316" : "#14505c" }}>{m.birth.day}</p>
                     <p className="text-xs" style={{ color: "#94a3b8" }}>{MESES[m.birth.month].slice(0,3)}</p>
                   </div>
                   <div>
-                    <p className="text-sm font-medium" style={{ color: "#0F1C36" }}>{m.nombre}</p>
-                    <p className="text-xs" style={{ color: "#B8841A" }}>
+                    <p className="text-sm font-medium" style={{ color: "#14505c" }}>{m.nombre}</p>
+                    <p className="text-xs" style={{ color: "#0f766e" }}>
                       {esHoy ? "¡Hoy!" : `En ${m.dias} día${m.dias !== 1 ? "s" : ""}`} · cumple {edad} años
                     </p>
                   </div>
@@ -107,16 +107,16 @@ export default function Cumpleanos({ data }: { data: Miembro[] }) {
         <div className="flex items-center justify-between mb-5">
           <button onClick={() => { setMes((m) => (m + 11) % 12); setSelectedDay(null); }}
             className="px-3 py-1 rounded-lg cursor-pointer text-sm font-medium"
-            style={{ backgroundColor: "#f6f3ec", color: "#0F1C36" }}>← Ant</button>
-          <h2 className="font-semibold text-lg" style={{ color: "#0F1C36" }}>
+            style={{ backgroundColor: "#f1f3f5", color: "#14505c" }}>← Ant</button>
+          <h2 className="font-semibold text-lg" style={{ color: "#14505c" }}>
             {MESES[mes]} {anio}
-            <span className="text-sm font-normal ml-2" style={{ color: "#B8841A" }}>
+            <span className="text-sm font-normal ml-2" style={{ color: "#0f766e" }}>
               ({delMes.length} cumpleaños)
             </span>
           </h2>
           <button onClick={() => { setMes((m) => (m + 1) % 12); setSelectedDay(null); }}
             className="px-3 py-1 rounded-lg cursor-pointer text-sm font-medium"
-            style={{ backgroundColor: "#f6f3ec", color: "#0F1C36" }}>Sig →</button>
+            style={{ backgroundColor: "#f1f3f5", color: "#14505c" }}>Sig →</button>
         </div>
 
         {/* Day headers */}
@@ -140,8 +140,8 @@ export default function Cumpleanos({ data }: { data: Miembro[] }) {
                 onClick={() => setSelectedDay(isSelected ? null : day)}
                 className="relative aspect-square flex flex-col items-center justify-center rounded-lg text-sm transition-colors cursor-pointer"
                 style={{
-                  backgroundColor: isSelected ? "#0F1C36" : isToday ? "#e0f0ff" : hasBirthday ? "#fff0f0" : "transparent",
-                  color: isSelected ? "white" : "#0F1C36",
+                  backgroundColor: isSelected ? "#14505c" : isToday ? "#e0f0ff" : hasBirthday ? "#fff0f0" : "transparent",
+                  color: isSelected ? "white" : "#14505c",
                   fontWeight: isToday || hasBirthday ? "600" : "400",
                 }}
               >
@@ -157,11 +157,11 @@ export default function Cumpleanos({ data }: { data: Miembro[] }) {
 
         {/* Selected day detail */}
         {selectedBirthdays.length > 0 && (
-          <div className="mt-4 p-4 rounded-xl" style={{ backgroundColor: "#f6f3ec" }}>
+          <div className="mt-4 p-4 rounded-xl" style={{ backgroundColor: "#f1f3f5" }}>
             {selectedBirthdays.map((m, i) => (
               <div key={i} className="flex items-center justify-between">
-                <span className="font-medium text-sm" style={{ color: "#0F1C36" }}>{m.nombre}</span>
-                <span className="text-sm" style={{ color: "#B8841A" }}>
+                <span className="font-medium text-sm" style={{ color: "#14505c" }}>{m.nombre}</span>
+                <span className="text-sm" style={{ color: "#0f766e" }}>
                   cumple {calcAge(m.birth, anio)} años
                 </span>
               </div>
@@ -173,7 +173,7 @@ export default function Cumpleanos({ data }: { data: Miembro[] }) {
       {/* Lista del mes */}
       {delMes.length > 0 && (
         <div className="bg-white rounded-xl shadow p-5">
-          <h2 className="font-semibold mb-4" style={{ color: "#0F1C36" }}>
+          <h2 className="font-semibold mb-4" style={{ color: "#14505c" }}>
             Cumpleaños en {MESES[mes]}
           </h2>
           <div className="space-y-2">
@@ -184,8 +184,8 @@ export default function Cumpleanos({ data }: { data: Miembro[] }) {
                 <div key={i} className="flex items-center justify-between border rounded-lg px-4 py-3"
                   style={{ borderColor: esHoy ? "#f97316" : "#e2e8f0", backgroundColor: esHoy ? "#fff7ed" : "white" }}>
                   <div className="flex items-center gap-3">
-                    <span className="text-lg font-bold w-8 text-center" style={{ color: "#B8841A" }}>{m.birth.day}</span>
-                    <span className="text-sm font-medium" style={{ color: "#0F1C36" }}>{m.nombre}</span>
+                    <span className="text-lg font-bold w-8 text-center" style={{ color: "#0f766e" }}>{m.birth.day}</span>
+                    <span className="text-sm font-medium" style={{ color: "#14505c" }}>{m.nombre}</span>
                     {esHoy && <span className="text-xs px-2 py-0.5 rounded-full text-white" style={{ backgroundColor: "#f97316" }}>¡Hoy!</span>}
                   </div>
                   <span className="text-sm" style={{ color: "#64748b" }}>{edad} años</span>
