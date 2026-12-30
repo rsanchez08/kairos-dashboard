@@ -35,6 +35,28 @@ export async function setClassPassword(_: string | null, f: FormData) {
   return "Guardada.";
 }
 
+// Público (sin sesión): solo guarda en la bandeja de revisión, nunca lee ni cambia fichas.
+export async function sendRegistration(_: { ok: boolean; msg: string } | null, f: FormData) {
+  if (f.get("website")) return { ok: true, msg: "" }; // campo trampa para robots
+  const t = (k: string, max = 120) => str(f, k)?.slice(0, max) ?? null;
+  const date = (k: string) => { const v = str(f, k); return v && /^(19|20)\d\d-\d\d-\d\d$/.test(v) && !Number.isNaN(Date.parse(v)) && new Date(v).toISOString().startsWith(v) ? v : null; };
+  const pick = (k: string, ok: string[]) => { const v = str(f, k); return v && ok.includes(v) ? v : null; };
+  const name = t("name"), classId = t("class_id", 30), phone = t("phone", 30), birth = date("birth_date");
+  if (!name || name.split(/\s+/).length < 2) return { ok: false, msg: "Escribí tu nombre y apellidos." };
+  if (!classId || !(await q("select 1 from classes where id=$1", [classId])).length) return { ok: false, msg: "Escogé tu clase." };
+  if (!phone || !birth) return { ok: false, msg: "Faltan el teléfono o la fecha de nacimiento." };
+  const [{ n }] = await q<{ n: number }>("select count(*)::int n from registrations where created_at > now() - interval '1 hour'");
+  const [{ total }] = await q<{ total: number }>("select count(*)::int total from registrations");
+  if (n >= 150 || total >= 800) return { ok: false, msg: "Hay demasiados envíos en este momento. Probá más tarde." };
+  const si = (k: string) => { const v = pick(k, ["si", "no"]); return v === null ? null : v === "si"; };
+  await q(
+    `insert into registrations (class_id,name,gender,baptized,phone,address,birth_date,saved_date,baptism_date,serves,ministries,discipleship,discipled_by)
+     values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)`,
+    [classId, name, pick("gender", ["M", "F"]), si("baptized"), phone, t("address", 250), birth, t("saved_date", 60), t("baptism_date", 60),
+      si("serves"), t("ministries", 250), pick("discipleship", ["Lo estoy llevando", "Ya lo llevé", "No"]), t("discipled_by")]);
+  return { ok: true, msg: "" };
+}
+
 // Todo lo que sigue valida que quien llama tenga acceso a la clase.
 
 export async function saveStudent(classId: string, f: FormData) {
@@ -85,6 +107,31 @@ export async function moveStudent(classId: string, studentId: number, f: FormDat
      insert into students (class_id,name,gender,level,baptized,phone,address,birth_date,saved_date,baptism_date,serves,ministries,discipleship,discipled_by)
      select $3,name,gender,level,baptized,phone,address,birth_date,saved_date,baptism_date,serves,ministries,discipleship,discipled_by from old`,
     [classId, studentId, to]);
+  refresh();
+}
+
+/** Pasa un envío del formulario a una ficha: actualiza la escogida (sin borrar datos con vacíos) o crea una nueva. */
+export async function acceptRegistration(classId: string, regId: number, f: FormData) {
+  await auth.requireClass(classId);
+  const studentId = num(f, "student_id");
+  const cols = ["name", "gender", "baptized", "phone", "address", "birth_date", "saved_date", "baptism_date", "serves", "ministries", "discipleship", "discipled_by"];
+  if (studentId) {
+    await q(
+      `with r as (delete from registrations where class_id=$1 and id=$2
+                    and exists (select 1 from students where class_id=$1 and id=$3 and active) returning *)
+       update students s set ${cols.map((c) => `${c}=coalesce(r.${c}, s.${c})`).join(",")} from r where s.class_id=$1 and s.id=$3`,
+      [classId, regId, studentId]);
+  } else {
+    await q(
+      `with r as (delete from registrations where class_id=$1 and id=$2 returning *)
+       insert into students (class_id,${cols}) select class_id,${cols} from r`,
+      [classId, regId]);
+  }
+  refresh();
+}
+export async function discardRegistration(classId: string, regId: number) {
+  await auth.requireClass(classId);
+  await q("delete from registrations where class_id=$1 and id=$2", [classId, regId]);
   refresh();
 }
 

@@ -13,24 +13,18 @@ function parse(s: string, todoElDia: boolean) {
   return todoElDia ? new Date(s + "T00:00:00") : new Date(s);
 }
 
+function Aviso({ error }: { error: string | null }) {
+  if (!error) return null;
+  return (
+    <p className="rounded-xl bg-amber-50 border border-amber-200 p-3 text-sm text-amber-900">
+      {error === "sin-calendario" ? "Falta conectar el calendario de Google de la iglesia." : "No se pudo leer el calendario de Google."}
+    </p>
+  );
+}
+
 export default function Calendario({ eventos, error }: { eventos: EventoCal[]; error: string | null }) {
-  if (error === "sin-calendario" || error === "sin-acceso") {
-    return (
-      <div className="bg-white rounded-xl border p-8 text-center" style={{ borderColor: "#e2e8f0" }}>
-        <p className="text-4xl mb-2">📅</p>
-        <p className="font-semibold" style={{ color: "#14505c" }}>
-          {error === "sin-calendario" ? "Aún no hay un calendario conectado" : "No se pudo leer el calendario"}
-        </p>
-        <p className="text-sm mt-1" style={{ color: "#64748b" }}>
-          {error === "sin-calendario"
-            ? "Falta configurar el ID del Google Calendar de Kairós."
-            : "Revisa que el calendario esté compartido con la cuenta de servicio del panel."}
-        </p>
-      </div>
-    );
-  }
   if (eventos.length === 0) {
-    return <p className="text-center py-12 text-sm" style={{ color: "#64748b" }}>No hay fechas próximas en el calendario.</p>;
+    return <><Aviso error={error} /><p className="text-center py-12 text-sm" style={{ color: "#64748b" }}>No hay fechas próximas en el calendario.</p></>;
   }
 
   const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
@@ -45,6 +39,7 @@ export default function Calendario({ eventos, error }: { eventos: EventoCal[]; e
 
   return (
     <div className="space-y-6">
+      <Aviso error={error} />
       {sig && (
         <div className="rounded-xl p-5 text-white" style={{ backgroundColor: "#14505c" }}>
           <p className="text-xs uppercase tracking-widest" style={{ color: "#7dd3fc" }}>Próxima fecha</p>

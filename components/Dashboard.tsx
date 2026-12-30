@@ -7,6 +7,7 @@ import Asistencia from "./Asistencia";
 import AsistenciaForm from "./AsistenciaForm";
 import BaseDatos from "./BaseDatos";
 import Fichas from "./Fichas";
+import Solicitudes from "./Solicitudes";
 import Visitacion from "./Visitacion";
 import VisitaForm from "./VisitaForm";
 import Distribucion from "./Distribucion";
@@ -14,6 +15,7 @@ import Reparto from "./Reparto";
 import Cumpleanos from "./Cumpleanos";
 import CampamentoDB from "./CampamentoDB";
 import Calendario from "./Calendario";
+import type { Google } from "@/lib/calendar";
 import EventoForm from "./EventoForm";
 import Metas from "./Metas";
 import { logoutAction } from "@/app/actions";
@@ -22,10 +24,16 @@ import { dmy, type ClassData } from "@/lib/types";
 const TABS = [
   ["asistencia", "Asistencia"], ["basedatos", "Base de Datos"], ["visitacion", "Visitación"],
   ["distribucion", "Distribución"], ["cumpleanos", "Cumpleaños"], ["campamento", "Campamento"],
-  ["calendario", "Calendario"], ["metas", "Metas"],
+  ["calendario", "Calendario General"], ["metas", "Metas"],
 ];
 
-export default function Dashboard({ data, director, classes }: { data: ClassData; director: boolean; classes: { id: string; name: string }[] }) {
+// Logo propio de cada clase; las que no tienen usan el de Jóvenes IBBA
+const LOGOS: Record<string, { src: string; className?: string }> = {
+  kairos: { src: "/logo-kairos.png", className: "rounded-full" },
+  moriah: { src: "/logo-moriah.png", className: "rounded-full bg-white p-0.5" },
+};
+
+export default function Dashboard({ data, director, classes, google }: { data: ClassData; director: boolean; classes: { id: string; name: string }[]; google: Google }) {
   const [tab, setTab] = useState("asistencia");
   const { clase, students, teachers } = data;
 
@@ -46,7 +54,7 @@ export default function Dashboard({ data, director, classes }: { data: ClassData
     <div className="min-h-screen flex flex-col">
       <header className="sticky top-0 z-10 text-white bg-gradient-to-br from-[#10434f] via-[#14606a] to-[#1b7f74] shadow-md">
         <div className="max-w-6xl mx-auto px-4 pt-3 flex items-center gap-3">
-          <Image src="/logo-mano.png" alt="Jóvenes IBBA" width={44} height={44} />
+          <Image src={LOGOS[clase.id]?.src ?? "/logo-mano.png"} alt={clase.name} width={44} height={44} className={LOGOS[clase.id]?.className} />
           <div className="flex-1 min-w-0">
             <h1 className="text-lg font-bold leading-tight truncate">{clase.name}</h1>
             <p className="text-xs text-sky-200">{clase.ages} · {students.length} jóvenes · {teachers.length} maestros</p>
@@ -69,12 +77,12 @@ export default function Dashboard({ data, director, classes }: { data: ClassData
 
       <main className="max-w-6xl mx-auto w-full px-3 sm:px-4 py-4 space-y-6 flex-1">
         {tab === "asistencia" && <><AsistenciaForm data={data} /><Asistencia data={data.meetings.map((m) => ({ fecha: dmy(m.day), asistentes: m.names }))} /></>}
-        {tab === "basedatos" && <><Fichas data={data} classes={director ? classes : []} /><BaseDatos data={conFicha} jovenes={jovenes} /></>}
+        {tab === "basedatos" && <><Solicitudes data={data} /><Fichas data={data} classes={director ? classes : []} /><BaseDatos data={conFicha} jovenes={jovenes} /></>}
         {tab === "visitacion" && <><VisitaForm data={data} /><Visitacion data={data.visits.map((v) => ({ fecha: dmy(v.day), maestro: v.teacher, alumno: v.student, periodo: v.period ?? "", descripcion: v.description ?? "", peticiones: v.prayer ?? "" }))} /></>}
         {tab === "distribucion" && <><Reparto data={data} /><Distribucion distribucion={distribucion} jovenes={jovenes} colores={Object.fromEntries(teachers.map((t) => [t.name, t.color]))} /></>}
         {tab === "cumpleanos" && <Cumpleanos data={miembros} />}
         {tab === "campamento" && <CampamentoDB data={data} />}
-        {tab === "calendario" && <><EventoForm data={data} director={director} /><Calendario error={null} eventos={data.events.map((e) => ({ id: String(e.id), titulo: e.title, inicio: e.at_time ? `${e.day}T${e.at_time}:00` : e.day, fin: "", todoElDia: !e.at_time, lugar: e.place ?? "", descripcion: e.description ?? "" }))} /></>}
+        {tab === "calendario" && <><EventoForm data={data} director={director} /><Calendario error={google.error} eventos={[...google.eventos, ...data.events.map((e) => ({ id: String(e.id), titulo: e.title, inicio: e.at_time ? `${e.day}T${e.at_time}:00` : e.day, fin: "", todoElDia: !e.at_time, lugar: e.place ?? "", descripcion: e.description ?? "" }))].sort((a, b) => new Date(a.todoElDia ? a.inicio + "T00:00:00" : a.inicio).getTime() - new Date(b.todoElDia ? b.inicio + "T00:00:00" : b.inicio).getTime())} /></>}
         {tab === "metas" && <Metas data={data} />}
       </main>
     </div>

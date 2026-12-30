@@ -5,6 +5,7 @@ export type Student = {
   saved_date: string | null; baptism_date: string | null; serves: boolean | null; ministries: string | null;
   discipleship: string | null; discipled_by: string | null;
 };
+export type Registration = Omit<Student, "teacher_id" | "level">;
 export type Indicator = { n: string; meta: number; u: string; fecha: string; q: (number | null)[] };
 export type CampSignup = {
   student_id: number; camp_teacher_id: number | null; confirmed: boolean; permit: boolean; paid_full: boolean;
@@ -14,6 +15,7 @@ export type ClassData = {
   clase: { id: string; name: string; ages: string };
   teachers: Teacher[];
   students: Student[];
+  registrations: Registration[];
   meetings: { id: number; day: string; present: number[]; names: string[] }[];
   visits: { id: number; day: string; period: string | null; description: string | null; prayer: string | null; student: string; teacher: string }[];
   camp: CampSignup[];

@@ -66,6 +66,15 @@ create table if not exists goals (
   indicators jsonb not null default '[]'
 );
 
+-- datos que los jóvenes envían desde /formulario; un maestro los revisa antes de pasarlos a students
+create table if not exists registrations (
+  id serial primary key, class_id text not null references classes(id), created_at timestamptz not null default now(),
+  name text not null, gender text check (gender in ('M','F')), baptized boolean,
+  phone text, address text, birth_date date, saved_date text, baptism_date text,
+  serves boolean, ministries text,
+  discipleship text check (discipleship in ('Lo estoy llevando','Ya lo llevé','No')), discipled_by text
+);
+
 insert into classes (id, name, ages, orden) values
   ('ancla','Ancla Firme / Más que Vencedores','11-12 años',1),
   ('dunamis','Dunamis / Timoteo','13-14 años',2),
@@ -80,6 +89,6 @@ on conflict (id) do nothing;
 do $$
 declare t text;
 begin
-  foreach t in array array['app_passwords','classes','sessions','login_attempts','teachers','students','meetings','attendance','visits','camp_signups','events','goals']
+  foreach t in array array['app_passwords','classes','sessions','login_attempts','teachers','students','meetings','attendance','visits','camp_signups','events','goals','registrations']
   loop execute format('alter table %I enable row level security', t); end loop;
 end $$;
