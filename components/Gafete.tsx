@@ -25,10 +25,10 @@ export default function Gafete() {
             <div aria-hidden className="absolute bottom-0 left-0 h-7 w-4 rounded-tr-full bg-[#2f7d5b]" />
             <div aria-hidden className="absolute bottom-0 left-4 h-7 w-5 rounded-t-full bg-[#14a098]" />
             <div aria-hidden className="absolute bottom-0 right-0 size-6 rounded-full bg-[#d5dfe4]" />
-            <blockquote className="relative text-[15px] font-semibold leading-snug">
+            <blockquote className="relative text-[15px] font-semibold italic leading-snug">
               «Y decía a todos: Si alguno quiere venir en pos de mí, niéguese a sí mismo, tome su cruz cada día, y sígame».
             </blockquote>
-            <p className="relative mt-3 text-[11px] font-bold tracking-widest text-[#7dd3fc]">LUCAS 9:23 · RV1960</p>
+            <p className="relative mt-3 text-[11px] font-bold tracking-widest text-[#7dd3fc]">LUCAS 9:23</p>
           </div>
         </div>
         <div className={`${corte} grid grid-cols-3 divide-x divide-[#d5d9d5] px-2 py-3 text-center`}>
