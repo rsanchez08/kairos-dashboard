@@ -2,7 +2,7 @@ import { q } from "@/lib/db";
 import RegistroForm from "@/components/RegistroForm";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Mis datos · Jóvenes IBBA" };
+export const metadata = { title: "Sus datos · Jóvenes IBBA" };
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ clase?: string }> }) {
   const { clase } = await searchParams;

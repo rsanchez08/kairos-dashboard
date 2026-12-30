@@ -16,17 +16,17 @@ export default function RegistroForm({ classes, clase }: { classes: { id: string
     <main className="max-w-md mx-auto w-full px-3 py-6 space-y-4">
       <header className="flex items-center gap-3 rounded-2xl p-4 text-white bg-gradient-to-br from-[#10434f] via-[#14606a] to-[#1b7f74]">
         <Image src="/logo-mano.png" alt="" width={48} height={48} />
-        <div><h1 className="text-lg font-bold">Mis datos</h1><p className="text-xs text-sky-200">Ministerio Juvenil IBBA</p></div>
+        <div><h1 className="text-lg font-bold">Sus datos</h1><p className="text-xs text-sky-200">Ministerio Juvenil IBBA</p></div>
       </header>
       {estado?.ok ? (
-        <p className="bg-white rounded-xl shadow p-6 text-center text-[#14505c] font-semibold">¡Listo! Recibimos tus datos.</p>
+        <p className="bg-white rounded-xl shadow p-6 text-center text-[#14505c] font-semibold">¡Listo! Recibimos sus datos.</p>
       ) : (
         // onSubmit en vez de action: así no se borra lo escrito si hay un error
         <form onSubmit={(e) => { e.preventDefault(); const f = new FormData(e.currentTarget); startTransition(() => action(f)); }} className="bg-white rounded-xl shadow p-4 space-y-3">
-          <p className="text-xs text-slate-500">Tus datos solo los ven los maestros y directores de jóvenes. Si sos menor de edad, llenalo con permiso de tus papás.</p>
-          <Field label="Mi clase *">
+          <p className="text-xs text-slate-500">Sus datos solo los ven los maestros y directores de jóvenes.</p>
+          <Field label="Su clase *">
             <select name="class_id" defaultValue={clase} required className={input}>
-              <option value="">Escogé tu clase…</option>
+              <option value="">Escoja su clase…</option>
               {classes.map((c) => <option key={c.id} value={c.id}>{c.name} ({c.ages})</option>)}
             </select>
           </Field>
@@ -35,10 +35,10 @@ export default function RegistroForm({ classes, clase }: { classes: { id: string
           {text("Teléfono *", "phone", { required: true, type: "tel", autoComplete: "tel" })}
           {text("Fecha de nacimiento *", "birth_date", { required: true, type: "date" })}
           {text("Dirección", "address")}
-          {text("¿Cuándo fuiste salvo? (año o fecha)", "saved_date")}
-          {siNo("¿Estás bautizado?", "baptized")}
+          {text("¿Cuándo fue salvo? (año o fecha)", "saved_date")}
+          {siNo("¿Está bautizado?", "baptized")}
           {text("Fecha de bautismo", "baptism_date")}
-          {siNo("¿Servís en algún ministerio?", "serves")}
+          {siNo("¿Sirve en algún ministerio?", "serves")}
           {text("¿En cuáles?", "ministries")}
           <Field label="Discipulado">
             <select name="discipleship" className={input}><option value="">—</option><option value="Lo estoy llevando">Lo estoy llevando</option><option value="Ya lo llevé">Ya lo llevé</option><option value="No">No</option></select>
@@ -46,7 +46,7 @@ export default function RegistroForm({ classes, clase }: { classes: { id: string
           {text("¿Con quién?", "discipled_by")}
           <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
           {estado && <p role="alert" className="text-sm text-red-700">{estado.msg}</p>}
-          <button disabled={pending} className={`${btn} w-full`}>{pending ? "Enviando…" : "Enviar mis datos"}</button>
+          <button disabled={pending} className={`${btn} w-full`}>{pending ? "Enviando…" : "Enviar sus datos"}</button>
         </form>
       )}
     </main>

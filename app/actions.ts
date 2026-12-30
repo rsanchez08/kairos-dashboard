@@ -42,12 +42,12 @@ export async function sendRegistration(_: { ok: boolean; msg: string } | null, f
   const date = (k: string) => { const v = str(f, k); return v && /^(19|20)\d\d-\d\d-\d\d$/.test(v) && !Number.isNaN(Date.parse(v)) && new Date(v).toISOString().startsWith(v) ? v : null; };
   const pick = (k: string, ok: string[]) => { const v = str(f, k); return v && ok.includes(v) ? v : null; };
   const name = t("name"), classId = t("class_id", 30), phone = t("phone", 30), birth = date("birth_date");
-  if (!name || name.split(/\s+/).length < 2) return { ok: false, msg: "Escribí tu nombre y apellidos." };
-  if (!classId || !(await q("select 1 from classes where id=$1", [classId])).length) return { ok: false, msg: "Escogé tu clase." };
+  if (!name || name.split(/\s+/).length < 2) return { ok: false, msg: "Escriba su nombre y apellidos." };
+  if (!classId || !(await q("select 1 from classes where id=$1", [classId])).length) return { ok: false, msg: "Escoja su clase." };
   if (!phone || !birth) return { ok: false, msg: "Faltan el teléfono o la fecha de nacimiento." };
   const [{ n }] = await q<{ n: number }>("select count(*)::int n from registrations where created_at > now() - interval '1 hour'");
   const [{ total }] = await q<{ total: number }>("select count(*)::int total from registrations");
-  if (n >= 150 || total >= 800) return { ok: false, msg: "Hay demasiados envíos en este momento. Probá más tarde." };
+  if (n >= 150 || total >= 800) return { ok: false, msg: "Hay demasiados envíos en este momento. Pruebe más tarde." };
   const si = (k: string) => { const v = pick(k, ["si", "no"]); return v === null ? null : v === "si"; };
   await q(
     `insert into registrations (class_id,name,gender,baptized,phone,address,birth_date,saved_date,baptism_date,serves,ministries,discipleship,discipled_by)
