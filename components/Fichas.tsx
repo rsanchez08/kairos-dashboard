@@ -7,7 +7,7 @@ import { Panel, Field, Confirm, input, btn, link } from "./ui";
 type Clase = { id: string; name: string };
 const yn = (v: boolean | null) => (v === null ? "" : v ? "si" : "no");
 
-function Ficha({ data, s, classes, done }: { data: ClassData; s?: Student; classes: Clase[]; done: () => void }) {
+export function Ficha({ data, s, classes, done, soloDatos }: { data: ClassData; s?: Student; classes: Clase[]; done: () => void; soloDatos?: boolean }) {
   const text = (label: string, name: keyof Student, type = "text") => (
     <Field label={label}><input type={type} name={name} defaultValue={(s?.[name] as string) ?? ""} className={input} /></Field>
   );
@@ -40,7 +40,7 @@ function Ficha({ data, s, classes, done }: { data: ClassData; s?: Student; class
         {text("Con quién", "discipled_by")}
         <button className={btn}>Guardar</button>
       </form>
-      {s && (
+      {s && !soloDatos && (
         <div className="flex flex-wrap gap-4 items-center mt-3">
           <Confirm text={`¿Quitar a ${s.name} de la clase? Su historial se conserva.`} onYes={() => { removeStudent(data.clase.id, s.id); done(); }}>Quitar de la clase</Confirm>
           {classes.length > 0 && (

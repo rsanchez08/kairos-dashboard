@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 
 export type EventoCal = {
   id: string; titulo: string; inicio: string; fin: string;
@@ -6,12 +7,12 @@ export type EventoCal = {
 };
 
 const MESES = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
-const DIAS = ["dom","lun","mar","mié","jue","vie","sáb"];
-
-function parse(s: string, todoElDia: boolean) {
-  // Los eventos de día completo vienen como YYYY-MM-DD: evitar corrimiento de zona horaria.
-  return todoElDia ? new Date(s + "T00:00:00") : new Date(s);
-}
+const ZONA = "America/Costa_Rica";
+/** Fecha AAAA-MM-DD en hora de Costa Rica (los de día completo ya vienen así). */
+const diaDe = (d: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: ZONA }).format(d);
+const hora = (e: EventoCal) => e.todoElDia ? "Todo el día"
+  : new Date(e.inicio.length === 19 ? e.inicio + "-06:00" : e.inicio).toLocaleTimeString("es-CR", { timeZone: ZONA, hour: "numeric", minute: "2-digit" });
+const dia = (e: EventoCal) => e.todoElDia || e.inicio.length === 19 ? e.inicio.slice(0, 10) : diaDe(new Date(e.inicio));
 
 function Aviso({ error }: { error: string | null }) {
   if (!error) return null;
@@ -23,60 +24,63 @@ function Aviso({ error }: { error: string | null }) {
 }
 
 export default function Calendario({ eventos, error }: { eventos: EventoCal[]; error: string | null }) {
-  if (eventos.length === 0) {
-    return <><Aviso error={error} /><p className="text-center py-12 text-sm" style={{ color: "#64748b" }}>No hay fechas próximas en el calendario.</p></>;
-  }
-
-  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
-  const items = eventos.map((e) => ({ ...e, d: parse(e.inicio, e.todoElDia) }));
-  const proximos = items.filter((e) => e.d >= hoy);
-  const grupos = new Map<string, typeof items>();
-  for (const e of proximos) {
-    const k = `${e.d.getFullYear()}-${e.d.getMonth()}`;
-    grupos.set(k, [...(grupos.get(k) ?? []), e]);
-  }
-  const sig = proximos[0];
+  const hoy = diaDe(new Date());
+  const [mes, setMes] = useState(hoy.slice(0, 7));
+  const [elegido, setElegido] = useState(hoy);
+  const [y, m] = mes.split("-").map(Number);
+  const vacios = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
+  const total = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const porDia = new Map<string, EventoCal[]>();
+  for (const e of eventos) porDia.set(dia(e), [...(porDia.get(dia(e)) ?? []), e]);
+  const mover = (n: number) => {
+    const nuevo = new Date(Date.UTC(y, m - 1 + n, 1)).toISOString().slice(0, 7);
+    setMes(nuevo);
+    setElegido(nuevo === hoy.slice(0, 7) ? hoy : `${nuevo}-01`);
+  };
+  const lista = porDia.get(elegido) ?? [];
+  const flecha = "rounded-full w-9 h-9 bg-white/15 hover:bg-white/25 text-lg cursor-pointer";
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <Aviso error={error} />
-      {sig && (
-        <div className="rounded-xl p-5 text-white" style={{ backgroundColor: "#14505c" }}>
-          <p className="text-xs uppercase tracking-widest" style={{ color: "#7dd3fc" }}>Próxima fecha</p>
-          <p className="text-xl font-bold mt-1">{sig.titulo}</p>
-          <p className="text-sm opacity-80">
-            {DIAS[sig.d.getDay()]} {sig.d.getDate()} de {MESES[sig.d.getMonth()].toLowerCase()}
-            {!sig.todoElDia && ` · ${sig.d.toLocaleTimeString("es-CR", { hour: "numeric", minute: "2-digit" })}`}
-            {sig.lugar && ` · ${sig.lugar}`}
-          </p>
+      <div className="bg-white rounded-xl shadow overflow-hidden">
+        <div className="flex items-center justify-between px-3 py-2 text-white bg-[#14505c]">
+          <button type="button" aria-label="Mes anterior" onClick={() => mover(-1)} className={flecha}>‹</button>
+          <h2 className="font-bold">{MESES[m - 1]} {y}</h2>
+          <button type="button" aria-label="Mes siguiente" onClick={() => mover(1)} className={flecha}>›</button>
         </div>
-      )}
-      {[...grupos.entries()].map(([k, lista]) => {
-        const [y, m] = k.split("-").map(Number);
-        return (
-          <section key={k}>
-            <h2 className="font-bold mb-2" style={{ color: "#14505c" }}>{MESES[m]} {y}</h2>
-            <div className="bg-white rounded-xl border divide-y" style={{ borderColor: "#e2e8f0" }}>
-              {lista.map((e) => (
-                <div key={e.id} className="flex gap-4 p-4 items-start">
-                  <div className="w-12 text-center shrink-0 rounded-lg py-1" style={{ backgroundColor: "#f1f3f5" }}>
-                    <div className="text-xs" style={{ color: "#0f766e" }}>{DIAS[e.d.getDay()]}</div>
-                    <div className="text-lg font-bold" style={{ color: "#14505c" }}>{e.d.getDate()}</div>
-                  </div>
-                  <div className="min-w-0">
-                    <p className="font-semibold" style={{ color: "#14505c" }}>{e.titulo}</p>
-                    <p className="text-xs" style={{ color: "#64748b" }}>
-                      {e.todoElDia ? "Todo el día" : e.d.toLocaleTimeString("es-CR", { hour: "numeric", minute: "2-digit" })}
-                      {e.lugar && ` · ${e.lugar}`}
-                    </p>
-                    {e.descripcion && <p className="text-sm mt-1 whitespace-pre-line" style={{ color: "#475569" }}>{e.descripcion}</p>}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        );
-      })}
+        <div className="grid grid-cols-7 text-center text-[11px] uppercase text-[#0f766e] py-2">
+          {["dom","lun","mar","mié","jue","vie","sáb"].map((d) => <span key={d}>{d}</span>)}
+        </div>
+        <div className="grid grid-cols-7 gap-px bg-slate-200 border-t border-slate-200">
+          {Array.from({ length: vacios }, (_, i) => <div key={`v${i}`} className="bg-slate-50" />)}
+          {Array.from({ length: total }, (_, i) => {
+            const k = `${mes}-${String(i + 1).padStart(2, "0")}`;
+            const del = porDia.get(k) ?? [];
+            return (
+              <button key={k} type="button" onClick={() => setElegido(k)} aria-pressed={elegido === k}
+                aria-label={`${i + 1} de ${MESES[m - 1]}, ${del.length} eventos`}
+                className={`min-h-14 sm:min-h-24 min-w-0 p-1 flex flex-col items-stretch gap-0.5 cursor-pointer ${elegido === k ? "bg-sky-100" : "bg-white"}`}>
+                <span className={`self-center text-sm w-6 h-6 leading-6 rounded-full ${k === hoy ? "bg-[#14505c] text-white font-bold" : "text-slate-700"}`}>{i + 1}</span>
+                {del.slice(0, 2).map((e) => <span key={e.id} className="truncate rounded bg-[#0f766e] text-white text-[9px] sm:text-xs px-1 text-left">{e.titulo}</span>)}
+                {del.length > 2 && <span className="text-[9px] text-slate-500">+{del.length - 2}</span>}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="bg-white rounded-xl shadow p-4 space-y-3">
+        <h3 className="font-semibold text-[#14505c]">{Number(elegido.slice(8))} de {MESES[Number(elegido.slice(5, 7)) - 1].toLowerCase()}</h3>
+        {lista.length === 0 && <p className="text-sm text-slate-500">No hay eventos este día.</p>}
+        {lista.map((e) => (
+          <div key={e.id} className="border-l-4 border-[#0f766e] pl-3">
+            <p className="font-semibold text-[#14505c]">{e.titulo}</p>
+            <p className="text-xs text-slate-500">{hora(e)}{e.lugar && ` · ${e.lugar}`}</p>
+            {e.descripcion && <p className="text-sm mt-1 whitespace-pre-line text-slate-600">{e.descripcion}</p>}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

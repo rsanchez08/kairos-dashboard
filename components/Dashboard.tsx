@@ -6,7 +6,7 @@ import Link from "next/link";
 import Asistencia from "./Asistencia";
 import AsistenciaForm from "./AsistenciaForm";
 import BaseDatos from "./BaseDatos";
-import Fichas from "./Fichas";
+import Fichas, { Ficha } from "./Fichas";
 import Solicitudes from "./Solicitudes";
 import Visitacion from "./Visitacion";
 import VisitaForm from "./VisitaForm";
@@ -35,6 +35,7 @@ const LOGOS: Record<string, { src: string; className?: string }> = {
 
 export default function Dashboard({ data, director, classes, google }: { data: ClassData; director: boolean; classes: { id: string; name: string }[]; google: Google }) {
   const [tab, setTab] = useState("asistencia");
+  const [editando, setEditando] = useState<number | null>(null);
   const { clase, students, teachers } = data;
 
   const miembros = students.map((s) => ({
@@ -77,13 +78,21 @@ export default function Dashboard({ data, director, classes, google }: { data: C
 
       <main className="max-w-6xl mx-auto w-full px-3 sm:px-4 py-4 space-y-6 flex-1">
         {tab === "asistencia" && <><AsistenciaForm data={data} /><Asistencia data={data.meetings.map((m) => ({ fecha: dmy(m.day), asistentes: m.names }))} /></>}
-        {tab === "basedatos" && <><Solicitudes data={data} /><Fichas data={data} classes={director ? classes : []} /><BaseDatos data={conFicha} jovenes={jovenes} /></>}
+        {tab === "basedatos" && <><Solicitudes data={data} /><Fichas data={data} classes={director ? classes : []} /><BaseDatos data={conFicha} todos={miembros.map((m, i) => ({ ...m, id: students[i].id }))} jovenes={jovenes} onEditar={(n) => setEditando(students.find((s) => s.name === n)?.id ?? null)} /></>}
         {tab === "visitacion" && <><VisitaForm data={data} /><Visitacion data={data.visits.map((v) => ({ fecha: dmy(v.day), maestro: v.teacher, alumno: v.student, periodo: v.period ?? "", descripcion: v.description ?? "", peticiones: v.prayer ?? "" }))} /></>}
         {tab === "distribucion" && <><Reparto data={data} /><Distribucion distribucion={distribucion} jovenes={jovenes} colores={Object.fromEntries(teachers.map((t) => [t.name, t.color]))} /></>}
         {tab === "cumpleanos" && <Cumpleanos data={miembros} />}
         {tab === "campamento" && <CampamentoDB data={data} />}
         {tab === "calendario" && <><EventoForm data={data} director={director} /><Calendario error={google.error} eventos={[...google.eventos, ...data.events.map((e) => ({ id: String(e.id), titulo: e.title, inicio: e.at_time ? `${e.day}T${e.at_time}:00` : e.day, fin: "", todoElDia: !e.at_time, lugar: e.place ?? "", descripcion: e.description ?? "" }))].sort((a, b) => new Date(a.todoElDia ? a.inicio + "T00:00:00" : a.inicio).getTime() - new Date(b.todoElDia ? b.inicio + "T00:00:00" : b.inicio).getTime())} /></>}
         {tab === "metas" && <Metas data={data} />}
+        {students.filter((s) => s.id === editando).map((s) => (
+          <div key={s.id} role="dialog" aria-label={`Editar a ${s.name}`} className="fixed inset-0 z-20 bg-black/50 overflow-y-auto p-3">
+            <div className="max-w-2xl mx-auto bg-white rounded-xl p-4 space-y-3">
+              <div className="flex justify-between gap-3"><h2 className="font-semibold text-[#14505c]">Editar a {s.name}</h2><button type="button" onClick={() => setEditando(null)} className="underline text-sm cursor-pointer">Cerrar</button></div>
+              <Ficha data={data} s={s} classes={director ? classes : []} done={() => setEditando(null)} />
+            </div>
+          </div>
+        ))}
       </main>
     </div>
   );

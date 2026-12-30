@@ -49,7 +49,7 @@ export async function getGoogle(): Promise<Google> {
       if (!r.ok) throw new Error(`calendario respondió ${r.status}`);
       cache = { at: Date.now(), url, texto: await r.text() };
     }
-    const desde = new Date(Date.now() - 7 * 864e5), hasta = new Date(Date.now() + 366 * 864e5);
+    const desde = new Date(Date.now() - 62 * 864e5), hasta = new Date(Date.now() + 366 * 864e5);
     return { eventos: leerIcs(cache.texto, desde, hasta), error: null };
   } catch (e) {
     console.error("Calendario de Google:", e instanceof Error ? e.message : "error");

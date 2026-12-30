@@ -35,12 +35,12 @@ const DISC_COLORS: Record<string, string> = {
   "": "#94a3b8",
 };
 
-export default function BaseDatos({ data, jovenes }: { data: Miembro[]; jovenes: Joven[] }) {
+export default function BaseDatos({ data, todos, jovenes, onEditar }: { data: Miembro[]; todos: (Miembro & { id: number })[]; jovenes: Joven[]; onEditar: (nombre: string) => void }) {
   const [search, setSearch] = useState("");
   const [filtroDisc, setFiltroDisc] = useState("Todos");
   const [vistaFaltantes, setVistaFaltantes] = useState(false);
 
-  const filtered = data.filter((m) => {
+  const filtered = todos.filter((m) => {
     const matchSearch = m.nombre.toLowerCase().includes(search.toLowerCase());
     const matchDisc = filtroDisc === "Todos" || m.discipulado === filtroDisc;
     return matchSearch && matchDisc;
@@ -70,7 +70,7 @@ export default function BaseDatos({ data, jovenes }: { data: Miembro[]; jovenes:
           className="px-4 py-2 text-sm font-medium rounded-lg cursor-pointer transition-colors"
           style={{ backgroundColor: !vistaFaltantes ? "#14505c" : "#e2e8f0", color: !vistaFaltantes ? "white" : "#475569" }}
         >
-          Registros ({data.length})
+          Lista ({todos.length})
         </button>
         <button
           onClick={() => setVistaFaltantes(true)}
@@ -124,7 +124,7 @@ export default function BaseDatos({ data, jovenes }: { data: Miembro[]; jovenes:
                 <tbody>
                   {filtered.map((m, i) => (
                     <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-slate-50"}>
-                      <td className="px-4 py-3 font-medium" style={{ color: "#14505c" }}>{m.nombre}</td>
+                      <td className="px-4 py-3 font-medium" style={{ color: "#14505c" }}><button type="button" onClick={() => onEditar(m.nombre)} className="text-left underline cursor-pointer">{m.nombre} ✏️</button></td>
                       <td className="px-4 py-3" style={{ color: "#64748b" }}>{m.telefono}</td>
                       <td className="px-4 py-3" style={{ color: "#64748b" }}>{m.nacimiento || "—"}</td>
                       <td className="px-4 py-3" style={{ color: "#64748b" }}>{m.bautismo || "—"}</td>
@@ -154,7 +154,7 @@ export default function BaseDatos({ data, jovenes }: { data: Miembro[]; jovenes:
             {faltantes.map((j, i) => (
               <div key={i} className="flex items-center justify-between border rounded-lg px-4 py-3"
                 style={{ borderColor: "#fca5a5", backgroundColor: "#fff5f5" }}>
-                <span className="text-sm font-medium" style={{ color: "#14505c" }}>{j.nombre}</span>
+                <button type="button" onClick={() => onEditar(j.nombre)} className="text-sm font-medium text-left underline cursor-pointer" style={{ color: "#14505c" }}>{j.nombre} ✏️</button>
                 {j.noBautizado && (
                   <span className="text-xs px-2 py-0.5 rounded-full text-white ml-2 shrink-0"
                     style={{ backgroundColor: "#f97316" }}>No bautizado</span>

@@ -1,6 +1,7 @@
 "use client";
 import { campAdd, campAddNew, campTeacher, campSave, campRemove } from "@/app/actions";
 import type { ClassData, CampSignup } from "@/lib/types";
+import { Ficha } from "./Fichas";
 import { Panel, Field, Confirm, input, btn } from "./ui";
 
 const colones = (n: number) => "₡" + n.toLocaleString("es-CR");
@@ -60,6 +61,9 @@ export default function CampamentoDB({ data }: { data: ClassData }) {
                       <span className={owes(c) ? "text-slate-500" : "text-green-700 font-semibold"}>{owes(c) ? `debe ${colones(owes(c))}` : "Pagó ✓"}</span>
                     </summary>
                     <div className="mt-3 space-y-3">
+                      <Panel title="✏️ Editar nombre y datos">
+                        <Ficha key={JSON.stringify(s)} data={data} s={s} classes={[]} soloDatos done={() => {}} />
+                      </Panel>
                       <Field label="Maestro de seguimiento en el campa">
                         <select value={c.camp_teacher_id ?? ""} onChange={(e) => campTeacher(id, s.id, Number(e.target.value) || null)} className={input}>
                           <option value="">Sin asignar</option>
