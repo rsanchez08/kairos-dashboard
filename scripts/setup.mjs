@@ -37,7 +37,7 @@ if (!rows.length) {
     for (const name of names) {
       const g = t === "Kevin" || t === "René" ? "M" : "F";
       const s = (await db.query("insert into students (class_id,name,gender) values ('kairos',$1,$2) returning id", [name, g])).rows[0].id;
-      await db.query("insert into camp_signups (class_id,student_id,camp_teacher_id) values ('kairos',$1,$2)", [s, id[t]]);
+      await db.query("insert into camp_signups (class_id,student_id,camp_teacher_id,name,gender) values ('kairos',$1,$2,$3,$4)", [s, id[t], name, g]);
     }
   for (const m of JSON.parse(read("../db/kairos-metas.json")))
     await db.query(

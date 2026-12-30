@@ -1,11 +1,13 @@
 import "server-only";
 import { q } from "./db";
 import type { ClassData } from "./types";
+import { moverPorCumple, getCambios } from "./edades";
 
 export async function getClassData(id: string): Promise<ClassData | null> {
   const [clase] = await q<ClassData["clase"]>("select id, name, ages from classes where id=$1", [id]);
   if (!clase) return null;
-  const [teachers, students, meetings, visits, camp, events, goals, registrations] = await Promise.all([
+  await moverPorCumple();
+  const [teachers, students, meetings, visits, camp, events, goals, registrations, cambios] = await Promise.all([
     q<ClassData["teachers"][number]>("select id, name, gender, color from teachers where class_id=$1 and active order by id", [id]),
     q<ClassData["students"][number]>(
       `select id, name, gender, teacher_id, level, baptized, phone, address, birth_date, saved_date, baptism_date,
@@ -21,7 +23,7 @@ export async function getClassData(id: string): Promise<ClassData | null> {
        from visits v join students s on s.id=v.student_id left join teachers t on t.id=v.teacher_id
        where v.class_id=$1 order by v.day desc, v.id desc`, [id]),
     q<ClassData["camp"][number]>(
-      `select c.* from camp_signups c join students s on s.id=c.student_id and s.active where c.class_id=$1`, [id]),
+      `select * from camp_signups where class_id=$1 and active order by name`, [id]),
     q<ClassData["events"][number]>(
       `select id, class_id, title, day, to_char(at_time,'HH24:MI') at_time, place, description from events
        where (class_id=$1 or class_id is null) and day >= current_date - 62 order by day, at_time`, [id]),
@@ -29,6 +31,7 @@ export async function getClassData(id: string): Promise<ClassData | null> {
     q<ClassData["registrations"][number]>(
       `select id, name, gender, baptized, phone, address, birth_date, saved_date, baptism_date, serves, ministries, discipleship, discipled_by
        from registrations where class_id=$1 order by id`, [id]),
+    getCambios(id),
   ]);
-  return { clase, teachers, students, meetings, visits, camp, events, goals, registrations };
+  return { clase, teachers, students, meetings, visits, camp, events, goals, registrations, cambios };
 }

@@ -4,6 +4,7 @@ import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import * as auth from "@/lib/auth";
 import { q } from "@/lib/db";
+import { pasar } from "@/lib/edades";
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim() || null;
 const num = (f: FormData, k: string) => { const v = str(f, k); return v === null ? null : Math.round(Number(v)) || 0; };
@@ -183,38 +184,42 @@ export async function deleteVisit(classId: string, id: number) {
   refresh();
 }
 
-export async function campAdd(classId: string, studentId: number) {
-  await auth.requireClass(classId);
-  await q("insert into camp_signups (class_id,student_id) values ($1,$2) on conflict do nothing", [classId, studentId]);
-  refresh();
-}
-/** Joven que todavía no está en la clase: crea su ficha y lo inscribe de una vez. */
+// El campamento tiene su propia lista: no crea ni cambia fichas de jóvenes.
 export async function campAddNew(classId: string, f: FormData) {
   await auth.requireClass(classId);
-  await q(
-    `with s as (insert into students (class_id,name,gender) values ($1,$2,$3) returning class_id,id)
-     insert into camp_signups (class_id,student_id) select class_id,id from s`,
-    [classId, need(str(f, "name"), "el nombre"), str(f, "gender")]);
+  await q("insert into camp_signups (class_id,name,gender) values ($1,$2,$3)", [classId, need(str(f, "name"), "el nombre"), str(f, "gender")]);
   refresh();
 }
-export async function campTeacher(classId: string, studentId: number, teacherId: number | null) {
+export async function campTeacher(classId: string, id: number, teacherId: number | null) {
   await auth.requireClass(classId);
   await checkTeacher(classId, teacherId);
-  await q("update camp_signups set camp_teacher_id=$3 where class_id=$1 and student_id=$2", [classId, studentId, teacherId]);
+  await q("update camp_signups set camp_teacher_id=$3 where class_id=$1 and id=$2", [classId, id, teacherId]);
   refresh();
 }
-export async function campSave(classId: string, studentId: number, f: FormData) {
+export async function campSave(classId: string, id: number, f: FormData) {
   await auth.requireClass(classId);
   await q(
-    `update camp_signups set confirmed=$3, permit=$4, paid_full=$5, cost=$6, payments=$7, sales=$8, class_help=$9, fair=$10, donations=$11, notes=$12
-     where class_id=$1 and student_id=$2`,
-    [classId, studentId, f.has("confirmed"), f.has("permit"), f.has("paid_full"),
-      ...["cost", "payments", "sales", "class_help", "fair", "donations"].map((k) => num(f, k) ?? 0), str(f, "notes")]);
+    `update camp_signups set confirmed=$3, permit=$4, paid_full=$5, cost=$6, payments=$7, sales=$8, class_help=$9, fair=$10, donations=$11, notes=$12,
+       name=$13, gender=$14 where class_id=$1 and id=$2`,
+    [classId, id, f.has("confirmed"), f.has("permit"), f.has("paid_full"),
+      ...["cost", "payments", "sales", "class_help", "fair", "donations"].map((k) => num(f, k) ?? 0), str(f, "notes"),
+      need(str(f, "name"), "el nombre"), str(f, "gender")]);
   refresh();
 }
-export async function campRemove(classId: string, studentId: number) {
+export async function campRemove(classId: string, id: number) {
   await auth.requireClass(classId);
-  await q("delete from camp_signups where class_id=$1 and student_id=$2", [classId, studentId]);
+  await q("delete from camp_signups where class_id=$1 and id=$2", [classId, id]);
+  refresh();
+}
+
+export async function cambioVisto(classId: string, studentId: number) {
+  await auth.requireClass(classId);
+  await q("update students set moved_seen=true where class_id=$1 and id=$2", [classId, studentId]);
+  refresh();
+}
+export async function pasarPorEdad(classId: string, studentId: number) {
+  await auth.requireClass(classId);
+  await pasar(classId, studentId);
   refresh();
 }
 

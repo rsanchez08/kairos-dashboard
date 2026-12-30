@@ -85,6 +85,26 @@ insert into classes (id, name, ages, orden) values
   ('piedra','Piedra Angular','Mayores de 23',7)
 on conflict (id) do nothing;
 
+-- La lista del campamento es independiente de la lista de jóvenes: guarda su propio nombre.
+alter table camp_signups add column if not exists id serial;
+alter table camp_signups add column if not exists name text;
+alter table camp_signups add column if not exists gender text check (gender in ('M','F'));
+alter table camp_signups add column if not exists active boolean not null default true;
+update camp_signups c set name=s.name, gender=s.gender, active=s.active from students s where c.name is null and s.id=c.student_id;
+alter table camp_signups drop constraint if exists camp_signups_class_id_student_id_fkey;
+alter table camp_signups drop constraint if exists camp_signups_pkey, add primary key (id);
+alter table camp_signups alter column student_id drop not null;
+
+-- edades de cada clase, para pasar a los jóvenes cuando cumplen años
+alter table classes add column if not exists min_age int;
+alter table classes add column if not exists max_age int;
+update classes c set min_age=v.a, max_age=v.b
+  from (values ('ancla',11,12),('dunamis',13,14),('moriah',15,15),('hebron',16,17),('kairos',18,19),('siquem',20,22),('piedra',23,200)) v(id,a,b)
+  where c.id=v.id and c.min_age is null;
+alter table students add column if not exists moved_from text;
+alter table students add column if not exists moved_on date;
+alter table students add column if not exists moved_seen boolean not null default false;
+
 -- Supabase expone el esquema public por su API: con RLS y sin políticas, solo la app (dueña de las tablas) entra.
 do $$
 declare t text;

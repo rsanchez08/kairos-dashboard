@@ -8,10 +8,17 @@ export type Student = {
 export type Registration = Omit<Student, "teacher_id" | "level">;
 export type Indicator = { n: string; meta: number; u: string; fecha: string; q: (number | null)[] };
 export type CampSignup = {
-  student_id: number; camp_teacher_id: number | null; confirmed: boolean; permit: boolean; paid_full: boolean;
+  id: number; name: string; gender: "M" | "F" | null; camp_teacher_id: number | null; confirmed: boolean; permit: boolean; paid_full: boolean;
   cost: number; payments: number; sales: number; class_help: number; fair: number; donations: number; notes: string | null;
 };
+export type Cambios = {
+  nuevos: { id: number; name: string; age: number; moved_on: string; from: string }[];
+  proximos: { id: number; name: string; age: number; fecha: string; clase: string }[];
+  yaLesToca: { id: number; name: string; age: number; clase: string }[];
+  sinFecha: number;
+};
 export type ClassData = {
+  cambios: Cambios;
   clase: { id: string; name: string; ages: string };
   teachers: Teacher[];
   students: Student[];

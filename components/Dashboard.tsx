@@ -13,6 +13,7 @@ import VisitaForm from "./VisitaForm";
 import Distribucion from "./Distribucion";
 import Reparto from "./Reparto";
 import Cumpleanos from "./Cumpleanos";
+import { Nuevos, Proximos } from "./Cambios";
 import CampamentoDB from "./CampamentoDB";
 import Calendario from "./Calendario";
 import type { Google } from "@/lib/calendar";
@@ -76,11 +77,12 @@ export default function Dashboard({ data, director, classes, google }: { data: C
       </header>
 
       <main className="max-w-6xl mx-auto w-full px-3 sm:px-4 py-4 space-y-6 flex-1">
+        <Nuevos data={data} />
         {tab === "asistencia" && <><AsistenciaForm data={data} /><Asistencia data={data.meetings.map((m) => ({ fecha: dmy(m.day), asistentes: m.names }))} /></>}
         {tab === "basedatos" && <><Solicitudes data={data} /><Fichas data={data} classes={director ? classes : []} /><BaseDatos data={conFicha} todos={miembros.map((m, i) => ({ ...m, id: students[i].id }))} jovenes={jovenes} onEditar={(n) => setEditando(students.find((s) => s.name === n)?.id ?? null)} /></>}
         {tab === "visitacion" && <><VisitaForm data={data} /><Visitacion data={data.visits.map((v) => ({ fecha: dmy(v.day), maestro: v.teacher, alumno: v.student, periodo: v.period ?? "", descripcion: v.description ?? "", peticiones: v.prayer ?? "" }))} /></>}
         {tab === "distribucion" && <><Reparto data={data} /><Distribucion distribucion={distribucion} jovenes={jovenes} colores={Object.fromEntries(teachers.map((t) => [t.name, t.color]))} /></>}
-        {tab === "cumpleanos" && <Cumpleanos data={miembros} />}
+        {tab === "cumpleanos" && <><Proximos data={data} /><Cumpleanos data={miembros} /></>}
         {tab === "campamento" && <CampamentoDB data={data} />}
         {tab === "calendario" && <><Calendario error={google.error} eventos={[...google.eventos, ...data.events.map((e) => ({ id: String(e.id), titulo: e.title, inicio: e.at_time ? `${e.day}T${e.at_time}:00` : e.day, fin: "", todoElDia: !e.at_time, lugar: e.place ?? "", descripcion: e.description ?? "" }))].sort((a, b) => new Date(a.todoElDia ? a.inicio + "T00:00:00" : a.inicio).getTime() - new Date(b.todoElDia ? b.inicio + "T00:00:00" : b.inicio).getTime())} /></>}
         {tab === "metas" && <Metas data={data} />}
