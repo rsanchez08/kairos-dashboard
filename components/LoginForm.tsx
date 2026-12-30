@@ -9,9 +9,9 @@ export default function LoginForm({ classes }: { classes: { id: string; name: st
   return (
     <main className="min-h-screen bg-white flex flex-col md:flex-row items-center md:justify-center gap-6 md:gap-24 overflow-x-hidden px-4 pb-10">
       <div className="self-center md:self-start"><Gafete /></div>
-      <form action={action} className="w-full max-w-sm space-y-4 md:self-center">
+      <form action={action} className="acceso w-full max-w-sm space-y-4 md:self-center">
         <div className="text-center">
-          <h1 className="text-xl font-bold text-[#0f766e]">Bienvenidos</h1>
+          <h1 className="text-4xl font-bold text-[#0f766e]">Bienvenidos</h1>
           <p className="text-sm text-slate-500">Seguimiento de las clases de jóvenes</p>
         </div>
         <hr className="border-slate-200" />

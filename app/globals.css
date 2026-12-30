@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "@fontsource/antonio/400.css";
+@import "@fontsource/antonio/700.css";
 
 body {
   background-color: #f3f5f7;
@@ -29,3 +31,8 @@ details > summary { list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
 details.shadow > summary::after { content: "+"; float: right; color: #0f766e; font-size: 1.25rem; line-height: 1.1; }
 details.shadow[open] > summary::after { content: "−"; }
+
+/* Acceso de la pantalla de inicio: Antonio en mayúscula */
+.acceso, .acceso select, .acceso button { font-family: "Antonio", sans-serif; text-transform: uppercase; letter-spacing: 0.03em; }
+.acceso label span { font-size: 0.85rem; }
+.acceso input, .acceso select { font-size: 1rem; }

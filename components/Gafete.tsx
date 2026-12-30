@@ -20,12 +20,15 @@ export default function Gafete() {
           <Image src="/logo-mano.png" alt="" width={52} height={52} priority />
         </div>
         <div className={`${corte} px-4 py-4`}>
-          <div className="relative h-52 overflow-hidden rounded-md bg-[#10434f] p-3 text-white">
-            <div aria-hidden className="absolute top-0 right-0 size-20 rounded-bl-full bg-[#7dd3fc]" />
-            <div aria-hidden className="absolute bottom-0 right-0 h-28 w-12 rounded-tr-full bg-[#2f7d5b]" />
-            <div aria-hidden className="absolute bottom-0 right-12 h-28 w-14 rounded-t-full bg-[#14a098]" />
-            <div aria-hidden className="absolute bottom-0 left-16 size-16 rounded-full bg-[#d5dfe4]" />
-            <p className="relative text-2xl font-bold leading-tight">Ministerio<br />Juvenil<br />IBBA</p>
+          <div className="relative overflow-hidden rounded-md bg-[#10434f] px-4 py-8 text-center text-white">
+            <div aria-hidden className="absolute top-0 right-0 size-9 rounded-bl-full bg-[#7dd3fc]" />
+            <div aria-hidden className="absolute bottom-0 left-0 h-7 w-4 rounded-tr-full bg-[#2f7d5b]" />
+            <div aria-hidden className="absolute bottom-0 left-4 h-7 w-5 rounded-t-full bg-[#14a098]" />
+            <div aria-hidden className="absolute bottom-0 right-0 size-6 rounded-full bg-[#d5dfe4]" />
+            <blockquote className="relative text-[15px] font-semibold leading-snug">
+              «Y decía a todos: Si alguno quiere venir en pos de mí, niéguese a sí mismo, tome su cruz cada día, y sígame».
+            </blockquote>
+            <p className="relative mt-3 text-[11px] font-bold tracking-widest text-[#7dd3fc]">LUCAS 9:23 · RV1960</p>
           </div>
         </div>
         <div className={`${corte} grid grid-cols-3 divide-x divide-[#d5d9d5] px-2 py-3 text-center`}>

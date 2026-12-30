@@ -11,6 +11,7 @@
     "vercel-build": "node scripts/setup.mjs && next build"
   },
   "dependencies": {
+    "@fontsource/antonio": "^6.0.1",
     "next": "16.2.4",
     "pg": "^8.23.1",
     "react": "19.2.4",
