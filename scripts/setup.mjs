@@ -28,10 +28,10 @@ if (!rows.length) {
     id[n] = (await db.query("insert into teachers (class_id,name,gender,color) values ('kairos',$1,$2,$3) returning id", [n, g, c])).rows[0].id;
   // Reparto del campamento, tal como estaba en la pestaña Campamento
   const camp = {
-    Kevin: ["Randy", "Jorge Jarquín"],
-    René: ["Santiago Alfaro", "Kerin Martínez"],
-    Cristina: ["Hilary S", "Hilary M", "Julissa F", "Sefora G", "Nataly A", "Genesis S", "Sherly Rivera"],
-    Karol: ["Angela T", "Luciana C", "Valeria Valverde", "Mia Villalobos", "Sara Chacón", "Lucía Montiel"],
+    Kevin: ["Randy", "Jorge Jarquín", "Kerin Martínez"],
+    René: ["Santiago Alfaro", "Fabio Matamorros", "Aaron Mayorquin"],
+    Cristina: ["Hilary S", "Hilary M", "Julissa F", "Sefora G", "Nataly A", "Genesis S", "Sherly Rivera", "Mabel"],
+    Karol: ["Angela T", "Luciana C", "Valeria Valverde", "Mia Villalobos", "Sara Chacón", "Lucía Montiel", "Raquel Fallas"],
   };
   for (const [t, names] of Object.entries(camp))
     for (const name of names) {
