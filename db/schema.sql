@@ -7,6 +7,9 @@ create table if not exists sessions (
   class_id text references classes(id) on delete cascade, -- null = director
   expires_at timestamptz not null
 );
+alter table sessions add column if not exists admin boolean not null default false;
+-- contraseñas que el administrador cambia desde la app (la de directores)
+create table if not exists app_passwords (account text primary key, password_hash text not null);
 create table if not exists login_attempts (account text not null, at timestamptz not null default now());
 
 create table if not exists teachers (
@@ -77,6 +80,6 @@ on conflict (id) do nothing;
 do $$
 declare t text;
 begin
-  foreach t in array array['classes','sessions','login_attempts','teachers','students','meetings','attendance','visits','camp_signups','events','goals']
+  foreach t in array array['app_passwords','classes','sessions','login_attempts','teachers','students','meetings','attendance','visits','camp_signups','events','goals']
   loop execute format('alter table %I enable row level security', t); end loop;
 end $$;

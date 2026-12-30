@@ -21,12 +21,17 @@ export async function logoutAction() {
 }
 
 export async function setClassPassword(_: string | null, f: FormData) {
-  await auth.requireDirector();
+  await auth.requireAdmin();
   const p = String(f.get("password") ?? "");
   if (p.length < 8) return "Mínimo 8 caracteres.";
   const id = need(str(f, "class_id"), "la clase");
-  await q("update classes set password_hash=$2 where id=$1", [id, auth.hashPassword(p)]);
-  await q("delete from sessions where class_id=$1", [id]);
+  if (id === "director") {
+    await q("insert into app_passwords (account,password_hash) values ('director',$1) on conflict (account) do update set password_hash=excluded.password_hash", [auth.hashPassword(p)]);
+    await q("delete from sessions where class_id is null and not admin");
+  } else {
+    await q("update classes set password_hash=$2 where id=$1", [id, auth.hashPassword(p)]);
+    await q("delete from sessions where class_id=$1", [id]);
+  }
   return "Guardada.";
 }
 

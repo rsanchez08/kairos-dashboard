@@ -7,12 +7,12 @@ import { input, link } from "./ui";
 const ABC = "abcdefghijkmnpqrstuvwxyz23456789";
 const generar = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => ABC[b % ABC.length]).join("");
 
-export default function PasswordForm({ classId, has }: { classId: string; has: boolean }) {
+export default function PasswordForm({ classId, has, label }: { classId: string; has: boolean; label?: string }) {
   const [msg, action, pending] = useActionState(setClassPassword, null);
   const ref = useRef<HTMLInputElement>(null);
   return (
     <details className="mt-2 text-sm">
-      <summary className="cursor-pointer text-[#0f766e]">{has ? "Cambiar contraseña de maestros" : "Crear contraseña de maestros"}</summary>
+      <summary className="cursor-pointer text-[#0f766e]">{label ?? (has ? "Cambiar contraseña de maestros" : "Crear contraseña de maestros")}</summary>
       <form action={action} className="flex gap-2 mt-2 items-center">
         <input type="hidden" name="class_id" value={classId} />
         <input ref={ref} type="password" name="password" minLength={8} required autoComplete="new-password" placeholder="Mínimo 8" className={input} />

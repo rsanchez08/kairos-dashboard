@@ -16,6 +16,7 @@ export default function LoginForm({ classes }: { classes: { id: string; name: st
           <select name="account" required className={input}>
             {classes.map((c) => <option key={c.id} value={c.id}>{c.name} ({c.ages})</option>)}
             <option value="director">Directores</option>
+            <option value="admin">Administrador</option>
           </select>
         </Field>
         <Field label="Contraseña"><input type="password" name="password" required autoComplete="current-password" className={input} /></Field>

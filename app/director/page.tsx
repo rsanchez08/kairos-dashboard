@@ -6,7 +6,7 @@ import { logoutAction } from "@/app/actions";
 import PasswordForm from "@/components/PasswordForm";
 
 export default async function Page() {
-  await requireDirector();
+  const { admin } = await requireDirector();
   const rows = await q<{ id: string; name: string; ages: string; has: boolean; students: number; unassigned: number; last: number | null }>(
     `select c.id, c.name, c.ages, c.password_hash is not null has,
        (select count(*)::int from students s where s.class_id=c.id and s.active) students,
@@ -22,7 +22,7 @@ export default async function Page() {
         <div className="max-w-5xl mx-auto px-4 pt-4 pb-14 flex items-center gap-3">
           <Image src="/logo-mano.png" alt="Jóvenes IBBA" width={44} height={44} />
           <div className="flex-1">
-            <h1 className="text-lg font-bold leading-tight">Panel de Directores</h1>
+            <h1 className="text-lg font-bold leading-tight">{admin ? "Panel de Administrador" : "Panel de Directores"}</h1>
             <p className="text-xs text-sky-200">Ministerio Juvenil IBBA</p>
           </div>
           <form action={logoutAction}><button className="rounded-full bg-white/15 hover:bg-white/25 px-3 py-1.5 text-xs font-medium cursor-pointer">Salir</button></form>
@@ -37,6 +37,12 @@ export default async function Page() {
             </div>
           ))}
         </div>
+        {admin && (
+          <div className="bg-white shadow p-4">
+            <p className="font-semibold">Directores</p>
+            <PasswordForm classId="director" has label="Cambiar contraseña de directores" />
+          </div>
+        )}
         <div className="grid md:grid-cols-2 gap-3">
           {rows.map((c) => (
             <div key={c.id} className="bg-white shadow p-4">
@@ -52,7 +58,7 @@ export default async function Page() {
                 {c.unassigned > 0 && <span className="rounded-lg bg-amber-100 text-amber-900 px-2 py-1">{c.unassigned} sin maestro</span>}
                 <span className="rounded-lg bg-slate-100 px-2 py-1">Última asistencia: {c.last ?? "—"}</span>
               </div>
-              <PasswordForm classId={c.id} has={c.has} />
+              {admin && <PasswordForm classId={c.id} has={c.has} />}
             </div>
           ))}
         </div>
