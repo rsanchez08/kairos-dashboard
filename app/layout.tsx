@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Kairós Dashboard",
-  description: "Panel de seguimiento del clase Kairós",
+  title: "Ministerio Juvenil IBBA",
+  description: "Seguimiento de las clases de jóvenes",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

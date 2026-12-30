@@ -9,19 +9,14 @@ const NIVEL_LABELS: Record<string, { label: string; color: string }> = {
   "4": { label: "Maduro espiritualmente", color: "#7c3aed" },
 };
 
-const LIDER_COLORS: Record<string, string> = {
-  Kevin: "#0F1C36",
-  René: "#B8841A",
-  Cristina: "#F5B83D",
-  Karol: "#0f766e",
-};
-
 type JovenEntry = { nombre: string; noBautizado: boolean };
 
 export default function Distribucion({
   distribucion,
   jovenes,
+  colores,
 }: {
+  colores: Record<string, string>;
   distribucion: Record<string, JovenEntry[]>;
   jovenes: { nombre: string; nivel: string; noBautizado: boolean }[];
 }) {
@@ -80,7 +75,7 @@ export default function Distribucion({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {Object.entries(distribucion).map(([lider, jovenesList]) => (
           <div key={lider} className="bg-white rounded-xl shadow overflow-hidden">
-            <div className="px-5 py-3 flex justify-between items-center" style={{ backgroundColor: LIDER_COLORS[lider] ?? "#0F1C36" }}>
+            <div className="px-5 py-3 flex justify-between items-center" style={{ backgroundColor: colores[lider] ?? "#0F1C36" }}>
               <h3 className="text-white font-semibold">{lider}</h3>
               <span className="text-white text-sm opacity-80">{jovenesList.length} jóvenes</span>
             </div>

@@ -1,24 +1,28 @@
 {
-  "name": "kairos-dashboard",
+  "name": "ibba-juvenil",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:setup": "node scripts/setup.mjs",
+    "vercel-build": "node scripts/setup.mjs && next build"
   },
   "dependencies": {
-    "googleapis": "^171.4.0",
     "next": "16.2.4",
+    "pg": "^8.23.1",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "recharts": "^3.8.1",
+    "server-only": "^0.0.1",
     "vercel": "^51.8.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",

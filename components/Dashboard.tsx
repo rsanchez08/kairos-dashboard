@@ -2,88 +2,78 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import Asistencia from "./Asistencia";
+import AsistenciaForm from "./AsistenciaForm";
 import BaseDatos from "./BaseDatos";
+import Fichas from "./Fichas";
 import Visitacion from "./Visitacion";
+import VisitaForm from "./VisitaForm";
 import Distribucion from "./Distribucion";
+import Reparto from "./Reparto";
 import Cumpleanos from "./Cumpleanos";
-import Campamento from "./Campamento";
-import Calendario, { type EventoCal } from "./Calendario";
-
-export type DashboardData = {
-  asistencia: { fecha: string; asistentes: string[] }[];
-  miembros: {
-    nombre: string; telefono: string; direccion: string;
-    nacimiento: string; salvacion: string; bautismo: string;
-    sirveministerio: string; ministerios: string;
-    discipulado: string; conQuienDiscipulado: string;
-  }[];
-  visitas: {
-    fecha: string; maestro: string; alumno: string;
-    periodo: string; descripcion: string; peticiones: string;
-  }[];
-  distribucion: Record<string, { nombre: string; noBautizado: boolean }[]>;
-  jovenes: { nombre: string; nivel: string; noBautizado: boolean }[];
-  eventos: EventoCal[];
-  calendarioError: string | null;
-};
+import CampamentoDB from "./CampamentoDB";
+import Calendario from "./Calendario";
+import EventoForm from "./EventoForm";
+import Metas from "./Metas";
+import { logoutAction } from "@/app/actions";
+import { dmy, type ClassData } from "@/lib/types";
 
 const TABS = [
-  { id: "asistencia", label: "Asistencia" },
-  { id: "basedatos", label: "Base de Datos" },
-  { id: "visitacion", label: "Visitación" },
-  { id: "distribucion", label: "Distribución" },
-  { id: "cumpleanos", label: "Cumpleaños" },
-  { id: "campamento", label: "Campamento" },
-  { id: "calendario", label: "Calendario" },
+  ["asistencia", "Asistencia"], ["basedatos", "Base de Datos"], ["visitacion", "Visitación"],
+  ["distribucion", "Distribución"], ["cumpleanos", "Cumpleaños"], ["campamento", "Campamento"],
+  ["calendario", "Calendario"], ["metas", "Metas"],
 ];
 
-export default function Dashboard({ data }: { data: DashboardData }) {
+export default function Dashboard({ data, director, classes }: { data: ClassData; director: boolean; classes: { id: string; name: string }[] }) {
   const [tab, setTab] = useState("asistencia");
+  const { clase, students, teachers } = data;
+
+  const miembros = students.map((s) => ({
+    nombre: s.name, telefono: s.phone ?? "", direccion: s.address ?? "", nacimiento: dmy(s.birth_date),
+    salvacion: s.saved_date ?? "", bautismo: s.baptism_date ?? "",
+    sirveministerio: s.serves ? "Sí" : "No", ministerios: s.ministries ?? "",
+    discipulado: s.discipleship ?? "", conQuienDiscipulado: s.discipled_by ?? "",
+  }));
+  const jovenes = students.map((s) => ({ nombre: s.name, nivel: String(s.level ?? 0), noBautizado: s.baptized === false }));
+  const distribucion = Object.fromEntries(teachers.map((t) => [
+    t.name, students.filter((s) => s.teacher_id === t.id).map((s) => ({ nombre: s.name, noBautizado: s.baptized === false })),
+  ]));
+  // "En base de datos" = fichas con al menos teléfono o fecha de nacimiento
+  const conFicha = miembros.filter((m) => m.telefono || m.nacimiento);
 
   return (
     <div className="min-h-screen flex flex-col">
-      {/* Header */}
-      <header style={{ backgroundColor: "#0F1C36" }} className="text-white shadow-lg">
-        <div className="max-w-6xl mx-auto px-4 py-3 sm:py-4 flex items-center gap-3 sm:gap-4">
-            <Image src="/logo-kairos.png" alt="Kairós" width={52} height={52} className="rounded-lg" />
-          <div>
-            <h1 className="text-2xl font-bold tracking-wide">KAIROS</h1>
-            <p style={{ color: "#F5B83D" }} className="text-sm">Panel de Seguimiento</p>
+      <header className="text-white shadow-lg bg-[#0F1C36]">
+        <div className="max-w-6xl mx-auto px-4 py-3 flex items-center gap-3">
+          {clase.id === "kairos" && <Image src="/logo-kairos.png" alt="Kairós" width={52} height={52} className="rounded-lg" />}
+          <div className="flex-1 min-w-0">
+            <h1 className="text-xl font-bold tracking-wide">{clase.name}</h1>
+            <p className="text-sm text-[#F5B83D]">{clase.ages} · Panel de Seguimiento</p>
           </div>
+          {director && <Link href="/director" className="text-sm underline">Todas las clases</Link>}
+          <form action={logoutAction}><button className="text-sm underline cursor-pointer">Salir</button></form>
         </div>
-        {/* Tabs */}
-        <div className="max-w-6xl mx-auto px-2 sm:px-4 flex gap-1 pb-0 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {TABS.map((t) => (
-            <button
-              key={t.id}
-              onClick={() => setTab(t.id)}
-              className="shrink-0 px-4 sm:px-5 py-2.5 text-sm font-medium rounded-t-lg transition-colors cursor-pointer"
-              style={{
-                backgroundColor: tab === t.id ? "#f6f3ec" : "transparent",
-                color: tab === t.id ? "#0F1C36" : "#F5B83D",
-              }}
-            >
-              {t.label}
+        <div className="max-w-6xl mx-auto px-2 flex gap-1 overflow-x-auto whitespace-nowrap [scrollbar-width:none]">
+          {TABS.map(([id, label]) => (
+            <button key={id} onClick={() => setTab(id)} className="shrink-0 px-4 py-2.5 text-sm font-medium rounded-t-lg cursor-pointer"
+              style={{ backgroundColor: tab === id ? "#f6f3ec" : "transparent", color: tab === id ? "#0F1C36" : "#F5B83D" }}>
+              {label}
             </button>
           ))}
         </div>
       </header>
 
-      {/* Content */}
-      <main className="max-w-6xl mx-auto w-full px-3 sm:px-4 py-4 sm:py-6 flex-1">
-        {tab === "asistencia" && <Asistencia data={data.asistencia} />}
-        {tab === "basedatos" && <BaseDatos data={data.miembros} jovenes={data.jovenes} />}
-        {tab === "visitacion" && <Visitacion data={data.visitas} />}
-        {tab === "distribucion" && <Distribucion distribucion={data.distribucion} jovenes={data.jovenes} />}
-        {tab === "cumpleanos" && <Cumpleanos data={data.miembros} />}
-        {tab === "campamento" && <Campamento />}
-        {tab === "calendario" && <Calendario eventos={data.eventos} error={data.calendarioError} />}
+      <main className="max-w-6xl mx-auto w-full px-3 sm:px-4 py-4 space-y-6 flex-1">
+        {tab === "asistencia" && <><AsistenciaForm data={data} /><Asistencia data={data.meetings.map((m) => ({ fecha: dmy(m.day), asistentes: m.names }))} /></>}
+        {tab === "basedatos" && <><Fichas data={data} classes={director ? classes : []} /><BaseDatos data={conFicha} jovenes={jovenes} /></>}
+        {tab === "visitacion" && <><VisitaForm data={data} /><Visitacion data={data.visits.map((v) => ({ fecha: dmy(v.day), maestro: v.teacher, alumno: v.student, periodo: v.period ?? "", descripcion: v.description ?? "", peticiones: v.prayer ?? "" }))} /></>}
+        {tab === "distribucion" && <><Reparto data={data} /><Distribucion distribucion={distribucion} jovenes={jovenes} colores={Object.fromEntries(teachers.map((t) => [t.name, t.color]))} /></>}
+        {tab === "cumpleanos" && <Cumpleanos data={miembros} />}
+        {tab === "campamento" && <CampamentoDB data={data} />}
+        {tab === "calendario" && <><EventoForm data={data} director={director} /><Calendario error={null} eventos={data.events.map((e) => ({ id: String(e.id), titulo: e.title, inicio: e.at_time ? `${e.day}T${e.at_time}:00` : e.day, fin: "", todoElDia: !e.at_time, lugar: e.place ?? "", descripcion: e.description ?? "" }))} /></>}
+        {tab === "metas" && <Metas data={data} />}
       </main>
-
-      <footer className="text-center py-3 text-xs" style={{ color: "#B8841A" }}>
-        Kairós · Actualizado en tiempo real desde Google Sheets
-      </footer>
     </div>
   );
 }
