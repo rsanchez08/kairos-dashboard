@@ -32,16 +32,20 @@ const STUDENTS: Student[] = [
   { id: "sara", name: "Sara Chacón", g: "F" },
   { id: "lucia", name: "Lucía Montiel", g: "F" },
   { id: "kerin", name: "Kerin Martínez", g: "M" },
+  { id: "fabio", name: "Fabio Matamorros", g: "M" },
+  { id: "aaron", name: "Aaron Mayorquin", g: "M" },
+  { id: "raquel", name: "Raquel Fallas", g: "F" },
+  { id: "mabel", name: "Mabel", g: "F" },
 ];
 
 const INITIAL: Record<string, string[]> = {
-  kevin: ["randy", "jorge"],
-  rene: ["santiago", "kerin"],
-  cristina: ["hilarys", "hilarym", "julissa", "sefora", "nataly", "genesis", "sherly"],
-  karol: ["angela", "luciana", "valeria", "mia", "sara", "lucia"],
+  kevin: ["randy", "jorge", "kerin"],
+  rene: ["santiago", "fabio", "aaron"],
+  cristina: ["hilarys", "hilarym", "julissa", "sefora", "nataly", "genesis", "sherly", "mabel"],
+  karol: ["angela", "luciana", "valeria", "mia", "sara", "lucia", "raquel"],
 };
 
-const KEY = "kairos-campamento-maestros-v1";
+const KEY = "kairos-campamento-maestros-v2";
 const KEY_PAID = "kairos-campamento-pagos-v1";
 const MALE = "#9a6f12";
 const FEMALE = "#b2557a";
