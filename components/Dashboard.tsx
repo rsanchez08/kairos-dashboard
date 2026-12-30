@@ -46,7 +46,7 @@ export default function Dashboard({ data, director, classes }: { data: ClassData
     <div className="min-h-screen flex flex-col">
       <header className="sticky top-0 z-10 text-white bg-gradient-to-br from-[#10434f] via-[#14606a] to-[#1b7f74] shadow-md">
         <div className="max-w-6xl mx-auto px-4 pt-3 flex items-center gap-3">
-          <Image src="/logo-mano.png" alt="Jóvenes IBBA" width={44} height={44} className="rounded-xl bg-white ring-2 ring-white/30" />
+          <Image src="/logo-mano.png" alt="Jóvenes IBBA" width={44} height={44} />
           <div className="flex-1 min-w-0">
             <h1 className="text-lg font-bold leading-tight truncate">{clase.name}</h1>
             <p className="text-xs text-sky-200">{clase.ages} · {students.length} jóvenes · {teachers.length} maestros</p>

@@ -20,7 +20,7 @@ export default async function Page() {
     <>
       <header className="text-white bg-gradient-to-br from-[#10434f] via-[#14606a] to-[#1b7f74]">
         <div className="max-w-5xl mx-auto px-4 pt-4 pb-14 flex items-center gap-3">
-          <Image src="/logo-mano.png" alt="Jóvenes IBBA" width={44} height={44} className="rounded-xl bg-white" />
+          <Image src="/logo-mano.png" alt="Jóvenes IBBA" width={44} height={44} />
           <div className="flex-1">
             <h1 className="text-lg font-bold leading-tight">Panel de Directores</h1>
             <p className="text-xs text-sky-200">Ministerio Juvenil IBBA</p>
