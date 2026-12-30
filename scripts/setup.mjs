@@ -45,5 +45,9 @@ if (!rows.length) {
       [m.orden, m.titulo, m.s, m.a, m.r, m.responsable, m.nota, JSON.stringify(m.ind ?? [])]);
   console.log("Datos de Kairós cargados.");
 }
+// Redacción SMART de las metas de Kairós: solo cambia las que siguen con el texto original; el avance no se toca.
+for (const m of JSON.parse(read("../db/kairos-metas.json")))
+  await db.query("update goals set s=$1, a=$2, owner=coalesce(nullif(owner,''),$3) where class_id='kairos' and s=$4",
+    [m.s, m.a, m.responsable, m.antes]);
 await db.query("commit");
 await db.end();

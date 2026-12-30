@@ -1,6 +1,6 @@
 [
  {
-  "a": "Contar la asistencia cada mes y buscar a los que faltan.",
+  "a": "Pasar lista cada domingo, revisar la asistencia cada mes y buscar esa misma semana a quien falte 2 domingos seguidos.",
   "clase": "kairos",
   "ind": [
    {
@@ -19,12 +19,13 @@
   "nota": "",
   "orden": 1,
   "r": "Proyectarnos a crecer.",
-  "responsable": "",
-  "s": "Tener 25 jóvenes de Kairós fieles. Fiel es quien asiste al menos 3 domingos al mes durante 3 meses seguidos.",
-  "titulo": "25 jóvenes fieles"
+  "responsable": "Kevin, René, Cristina y Karol",
+  "s": "Al 31 de diciembre de 2027, tener 25 jóvenes de Kairós fieles: cada uno asiste al menos 3 domingos al mes durante 3 meses seguidos.",
+  "titulo": "25 jóvenes fieles",
+  "antes": "Tener 25 jóvenes de Kairós fieles. Fiel es quien asiste al menos 3 domingos al mes durante 3 meses seguidos."
  },
  {
-  "a": "Ubicar a cada joven en un área según sus dones y animarlo a entrar al coro.",
+  "a": "En el primer trimestre hablar con cada joven sobre sus dones, ubicarlo en un área e invitarlo al coro; revisar el avance cada 3 meses.",
   "clase": "kairos",
   "ind": [
    {
@@ -55,12 +56,13 @@
   "nota": "",
   "orden": 2,
   "r": "Desarrollar líderes.",
-  "responsable": "",
-  "s": "Que el 75% de los jóvenes de la lista de diciembre 2026 tenga un área de servicio y que el 60% esté en el coro.",
-  "titulo": "Jóvenes sirviendo"
+  "responsable": "Kevin, René, Cristina y Karol",
+  "s": "Al 31 de diciembre de 2027, que el 75% de los jóvenes de la lista de diciembre 2026 sirva en un área y el 60% esté en el coro.",
+  "titulo": "Jóvenes sirviendo",
+  "antes": "Que el 75% de los jóvenes de la lista de diciembre 2026 tenga un área de servicio y que el 60% esté en el coro."
  },
  {
-  "a": "Discipular de cerca a quienes muestren el llamado.",
+  "a": "Identificar en el primer trimestre a quienes muestren el llamado y discipularlos de cerca.",
   "clase": "kairos",
   "ind": [
    {
@@ -79,12 +81,13 @@
   "nota": "",
   "orden": 3,
   "r": "Formar obreros para el Señor.",
-  "responsable": "",
-  "s": "Sacar 2 muchachos que en 2026 no se estaban preparando para la obra y que decidan y empiecen su preparación.",
-  "titulo": "2 muchachos nuevos para la obra"
+  "responsable": "Kevin, René, Cristina y Karol",
+  "s": "Al 31 de diciembre de 2027, que 2 muchachos que en 2026 no se preparaban para la obra hayan decidido y empezado su preparación.",
+  "titulo": "2 muchachos nuevos para la obra",
+  "antes": "Sacar 2 muchachos que en 2026 no se estaban preparando para la obra y que decidan y empiecen su preparación."
  },
  {
-  "a": "3 actividades de convivencia en el año y parejas de apoyo.",
+  "a": "Formar las parejas de apoyo antes del 31 de marzo y poner en el calendario las 3 actividades desde enero.",
   "clase": "kairos",
   "ind": [
    {
@@ -115,12 +118,13 @@
   "nota": "",
   "orden": 4,
   "r": "Grupos de apoyo para cuidarse entre ellos.",
-  "responsable": "",
-  "s": "Formar un grupo Kairós unido, donde cada joven tenga un compañero de apoyo.",
-  "titulo": "Grupo unido que se apoye"
+  "responsable": "Kevin, René, Cristina y Karol",
+  "s": "Durante 2027, unir a Kairós: el 100% de los jóvenes con un compañero de apoyo al 31 de marzo y 3 actividades de convivencia realizadas al 31 de diciembre.",
+  "titulo": "Grupo unido que se apoye",
+  "antes": "Formar un grupo Kairós unido, donde cada joven tenga un compañero de apoyo."
  },
  {
-  "a": "Asignar maestra a cada muchacha y dar un espacio de mujeres en cada una de las 3 actividades.",
+  "a": "Repartir a las muchachas entre las maestras, anotar cada contacto y hacer un espacio de mujeres en cada una de las 3 actividades.",
   "clase": "kairos",
   "ind": [
    {
@@ -163,12 +167,13 @@
   "nota": "",
   "orden": 5,
   "r": "Necesitan un seguimiento más cercano.",
-  "responsable": "",
-  "s": "Ordenar el grupo de mujeres de Kairós: cada una con una maestra y contacto cada 15 días.",
-  "titulo": "Seguimiento extra a las mujeres"
+  "responsable": "Kevin, René, Cristina y Karol",
+  "s": "Dar seguimiento extra a las mujeres de Kairós: el 100% con maestra asignada al 28 de febrero de 2027, contacto cada 15 días y 3 espacios de mujeres al 31 de diciembre.",
+  "titulo": "Seguimiento extra a las mujeres",
+  "antes": "Ordenar el grupo de mujeres de Kairós: cada una con una maestra y contacto cada 15 días."
  },
  {
-  "a": "Lista por maestro y revisión mensual.",
+  "a": "Cada maestro lleva su lista, anota sus visitas y contactos, y se revisan juntos una vez al mes.",
   "clase": "kairos",
   "ind": [
    {
@@ -200,11 +205,12 @@
   "orden": 6,
   "r": "Cuidar a cada joven.",
   "responsable": "Kevin, René, Cristina y Karol",
-  "s": "Distribuir a todos los jóvenes entre los 4 maestros y que cada uno reciba al menos 1 contacto al mes.",
-  "titulo": "Seguimiento al 100% de los jóvenes"
+  "s": "Al 31 de enero de 2027, tener al 100% de los jóvenes asignados a uno de los 4 maestros, y durante 2027 contactar a cada uno al menos 1 vez al mes.",
+  "titulo": "Seguimiento al 100% de los jóvenes",
+  "antes": "Distribuir a todos los jóvenes entre los 4 maestros y que cada uno reciba al menos 1 contacto al mes."
  },
  {
-  "a": "Presentarlos en enero y repetirlos durante el año.",
+  "a": "Presentarlos en enero, repetirlos cada domingo y preguntarlos en las actividades.",
   "clase": "kairos",
   "ind": [
    {
@@ -235,12 +241,13 @@
   "nota": "",
   "orden": 7,
   "r": "Que cada joven se sienta parte de la clase.",
-  "responsable": "",
-  "s": "Definir lema, logo y versículo (Efesios 5:16) y que todos los jóvenes los conozcan.",
-  "titulo": "Identidad de la clase Kairós"
+  "responsable": "Kevin, René, Cristina y Karol",
+  "s": "Presentar el lema, el logo y el versículo (Efesios 5:16) al 31 de enero de 2027, y que el 100% de los jóvenes sepa el lema y el versículo al 30 de junio.",
+  "titulo": "Identidad de la clase Kairós",
+  "antes": "Definir lema, logo y versículo (Efesios 5:16) y que todos los jóvenes los conozcan."
  },
  {
-  "a": "Fomentar tomar notas y repasar lo aprendido una vez al mes con su maestro.",
+  "a": "Animarlos a traer libreta, dar 2 minutos al final de la lección para anotar y repasar una vez al mes.",
   "clase": "kairos",
   "ind": [
    {
@@ -272,11 +279,12 @@
   "orden": 8,
   "r": "Que oigan, aprendan y lo pongan en práctica.",
   "responsable": "Kevin, René, Cristina y Karol",
-  "s": "Que cada joven anote al menos 1 aprendizaje en cada lección o mensaje durante 2027.",
-  "titulo": "Aprender en cada lección o mensaje"
+  "s": "Durante 2027, que el 100% de los jóvenes anote al menos 1 aprendizaje de cada lección o mensaje y lo repase con su maestro 1 vez al mes (12 repasos en el año).",
+  "titulo": "Aprender en cada lección o mensaje",
+  "antes": "Que cada joven anote al menos 1 aprendizaje en cada lección o mensaje durante 2027."
  },
  {
-  "a": "Apartar 1 tiempo cada semana para llamar, visitar o acompañar a un joven.",
+  "a": "Apartar un día fijo cada semana para llamar, visitar o acompañar, y entregar a cada futuro líder una tarea concreta con acompañamiento.",
   "clase": "kairos",
   "ind": [
    {
@@ -307,12 +315,13 @@
   "nota": "",
   "orden": 9,
   "r": "Un ministerio juvenil que no desarrolla líderes, muere.",
-  "responsable": "",
-  "s": "Dejar de pensar solo en mis planes, borrar la timidez e invertir en otros para formar futuros líderes del MJ.",
-  "titulo": "Darme por otros y formar líderes"
+  "responsable": "Kevin, René, Cristina y Karol",
+  "s": "Durante 2027, invertir tiempo en al menos 1 joven cada semana (52 semanas) y tener 4 futuros líderes del MJ con una responsabilidad al 30 de junio.",
+  "titulo": "Darme por otros y formar líderes",
+  "antes": "Dejar de pensar solo en mis planes, borrar la timidez e invertir en otros para formar futuros líderes del MJ."
  },
  {
-  "a": "1 encuentro personal por trimestre con cada alumno y 1 reunión mensual para orar por ellos por nombre.",
+  "a": "Programar 1 encuentro por alumno cada trimestre y 1 reunión mensual para orar por ellos por nombre.",
   "clase": "kairos",
   "ind": [
    {
@@ -344,7 +353,8 @@
   "orden": 10,
   "r": "Primero cuidar a los maestros y que ellos cuiden a sus alumnos.",
   "responsable": "Kevin, René, Cristina y Karol",
-  "s": "Que los 4 maestros estén dispuestos a gastarse por sus alumnos (2 Corintios 12:15).",
-  "titulo": "Maestros que se gasten por sus alumnos"
+  "s": "Durante 2027, que cada maestro se gaste por sus alumnos (2 Corintios 12:15): 4 encuentros personales con cada uno y 12 reuniones de oración de maestros.",
+  "titulo": "Maestros que se gasten por sus alumnos",
+  "antes": "Que los 4 maestros estén dispuestos a gastarse por sus alumnos (2 Corintios 12:15)."
  }
 ]
